@@ -1,0 +1,100 @@
+<template>
+  <style>
+    @font-face { font-family: "Amiri"; src: url("assets/fonts/Amiri-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: "Cormorant Garamond"; src: url("assets/fonts/CormorantGaramond-Italic.ttf") format("truetype"); font-weight: 300 700; font-style: italic; }
+    #root { position: absolute; inset: 0; overflow: visible; }
+    .cap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+    .cap-box { position: absolute; left: 0; bottom: 430px; width: 1080px; text-align: center; overflow: visible; }
+    .cap-panel {
+      display: inline-block; max-width: 690px; padding: 16px 34px 20px; border-radius: 18px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(4,28,21,0.62) 0%, rgba(4,28,21,0.42) 100%);
+      border-top: 1px solid rgba(217,181,108,0.55); border-bottom: 1px solid rgba(217,181,108,0.55);
+    }
+    .cap-ar { font-family: "Amiri", serif; font-weight: 700; font-size: 74px; line-height: 1.35; white-space: nowrap; direction: rtl; }
+    .cap-ar .w { color: rgba(247,240,224,0.5); text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
+    .cap-ms { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 40px; line-height: 1.18;
+      color: #f7f0e0; text-shadow: 0 2px 10px rgba(0,0,0,0.65); margin-top: 2px; white-space: normal; }
+    .cap-orn { display: block; width: 120px; height: 14px; margin: 6px auto 4px; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap clip" id="cap-1" data-start="0.2" data-duration="4.6">
+      <div class="cap-box"><div class="cap-panel" id="cap-1-panel">
+        <div class="cap-ar" dir="rtl" lang="ar"><span class="w" id="cap-1-w1">اللَّهُمَّ</span> <span class="w" id="cap-1-w2">بَارِكْ</span> <span class="w" id="cap-1-w3">لَنَا</span></div>
+        <svg class="cap-orn" viewBox="0 0 120 14"><path d="M0 7 H48 M72 7 H120" stroke="#d9b56c" stroke-width="1.2" opacity=".8"/><path d="M60 1 L66 7 L60 13 L54 7 Z" fill="#d9b56c"/></svg>
+        <div class="cap-ms" id="cap-1-ms">Ya Allah, berkatilah kami</div>
+      </div></div>
+    </div>
+    <div class="cap clip" id="cap-2" data-start="4.8" data-duration="5.35">
+      <div class="cap-box"><div class="cap-panel" id="cap-2-panel">
+        <div class="cap-ar" dir="rtl" lang="ar"><span class="w" id="cap-2-w1">فِي</span> <span class="w" id="cap-2-w2">رَجَبٍ</span> <span class="w" id="cap-2-w3">وَشَعْبَانَ</span></div>
+        <svg class="cap-orn" viewBox="0 0 120 14"><path d="M0 7 H48 M72 7 H120" stroke="#d9b56c" stroke-width="1.2" opacity=".8"/><path d="M60 1 L66 7 L60 13 L54 7 Z" fill="#d9b56c"/></svg>
+        <div class="cap-ms" id="cap-2-ms">pada bulan Rejab dan Syaaban</div>
+      </div></div>
+    </div>
+    <div class="cap clip" id="cap-3" data-start="10.15" data-duration="4.5">
+      <div class="cap-box"><div class="cap-panel" id="cap-3-panel">
+        <div class="cap-ar" dir="rtl" lang="ar"><span class="w" id="cap-3-w1">وَبَلِّغْنَا</span> <span class="w" id="cap-3-w2">رَمَضَانَ</span></div>
+        <svg class="cap-orn" viewBox="0 0 120 14"><path d="M0 7 H48 M72 7 H120" stroke="#d9b56c" stroke-width="1.2" opacity=".8"/><path d="M60 1 L66 7 L60 13 L54 7 Z" fill="#d9b56c"/></svg>
+        <div class="cap-ms" id="cap-3-ms">dan sampaikanlah kami ke Ramadhan</div>
+      </div></div>
+    </div>
+    <div class="cap clip" id="cap-4" data-start="14.65" data-duration="5.25">
+      <div class="cap-box"><div class="cap-panel" id="cap-4-panel">
+        <div class="cap-ar" dir="rtl" lang="ar"><span class="w" id="cap-4-w1">وَحَصِّلْ</span> <span class="w" id="cap-4-w2">مَقَاصِدَنَا</span></div>
+        <svg class="cap-orn" viewBox="0 0 120 14"><path d="M0 7 H48 M72 7 H120" stroke="#d9b56c" stroke-width="1.2" opacity=".8"/><path d="M60 1 L66 7 L60 13 L54 7 Z" fill="#d9b56c"/></svg>
+        <div class="cap-ms" id="cap-4-ms">serta tunaikanlah segala hajat kami</div>
+      </div></div>
+    </div>
+    <div class="cap clip" id="cap-5" data-start="19.9" data-duration="5.05">
+      <div class="cap-box"><div class="cap-panel" id="cap-5-panel">
+        <div class="cap-ar" dir="rtl" lang="ar"><span class="w" id="cap-5-w1">اللَّهُمَّ</span> <span class="w" id="cap-5-w2">بَارِكْ</span> <span class="w" id="cap-5-w3">لَنَا</span></div>
+        <svg class="cap-orn" viewBox="0 0 120 14"><path d="M0 7 H48 M72 7 H120" stroke="#d9b56c" stroke-width="1.2" opacity=".8"/><path d="M60 1 L66 7 L60 13 L54 7 Z" fill="#d9b56c"/></svg>
+        <div class="cap-ms" id="cap-5-ms">Ya Allah, berkatilah kami</div>
+      </div></div>
+    </div>
+    <div class="cap clip" id="cap-6" data-start="24.95" data-duration="5.7">
+      <div class="cap-box"><div class="cap-panel" id="cap-6-panel">
+        <div class="cap-ar" dir="rtl" lang="ar"><span class="w" id="cap-6-w1">فِي</span> <span class="w" id="cap-6-w2">رَجَبٍ</span> <span class="w" id="cap-6-w3">وَشَعْبَانَ</span></div>
+        <svg class="cap-orn" viewBox="0 0 120 14"><path d="M0 7 H48 M72 7 H120" stroke="#d9b56c" stroke-width="1.2" opacity=".8"/><path d="M60 1 L66 7 L60 13 L54 7 Z" fill="#d9b56c"/></svg>
+        <div class="cap-ms" id="cap-6-ms">pada bulan Rejab dan Syaaban</div>
+      </div></div>
+    </div>
+    <div class="cap clip" id="cap-7" data-start="30.65" data-duration="4.55">
+      <div class="cap-box"><div class="cap-panel" id="cap-7-panel">
+        <div class="cap-ar" dir="rtl" lang="ar"><span class="w" id="cap-7-w1">وَبَلِّغْنَا</span> <span class="w" id="cap-7-w2">رَمَضَانَ</span></div>
+        <svg class="cap-orn" viewBox="0 0 120 14"><path d="M0 7 H48 M72 7 H120" stroke="#d9b56c" stroke-width="1.2" opacity=".8"/><path d="M60 1 L66 7 L60 13 L54 7 Z" fill="#d9b56c"/></svg>
+        <div class="cap-ms" id="cap-7-ms">dan sampaikanlah kami ke Ramadhan</div>
+      </div></div>
+    </div>
+    <div class="cap clip" id="cap-8" data-start="35.2" data-duration="5.4">
+      <div class="cap-box"><div class="cap-panel" id="cap-8-panel">
+        <div class="cap-ar" dir="rtl" lang="ar"><span class="w" id="cap-8-w1">وَحَصِّلْ</span> <span class="w" id="cap-8-w2">مَقَاصِدَنَا</span></div>
+        <svg class="cap-orn" viewBox="0 0 120 14"><path d="M0 7 H48 M72 7 H120" stroke="#d9b56c" stroke-width="1.2" opacity=".8"/><path d="M60 1 L66 7 L60 13 L54 7 Z" fill="#d9b56c"/></svg>
+        <div class="cap-ms" id="cap-8-ms">serta tunaikanlah segala hajat kami</div>
+      </div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const G = [{"id": "cap-1", "s": 0.2, "e": 4.8, "ws": [0.26, 1.3, 2.62]}, {"id": "cap-2", "s": 4.8, "e": 10.15, "ws": [4.9, 5.2, 6.92]}, {"id": "cap-3", "s": 10.15, "e": 14.65, "ws": [10.26, 12.04]}, {"id": "cap-4", "s": 14.65, "e": 19.9, "ws": [14.72, 15.6]}, {"id": "cap-5", "s": 19.9, "e": 24.95, "ws": [20.06, 21.5, 22.54]}, {"id": "cap-6", "s": 24.95, "e": 30.65, "ws": [25.06, 25.34, 27.2]}, {"id": "cap-7", "s": 30.65, "e": 35.2, "ws": [30.76, 32.76]}, {"id": "cap-8", "s": 35.2, "e": 40.6, "ws": [35.34, 36.3]}];
+      G.forEach((g) => {
+        const sel = "#" + g.id;
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, g.s);
+        tl.fromTo(sel + "-panel", { y: 22, scale: 0.97, filter: "blur(6px)" }, { y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, g.s);
+        tl.fromTo(sel + "-ms", { y: 10 }, { y: 0, duration: 0.7, ease: "power3.out" }, g.s + 0.12);
+        g.ws.forEach((t, i) => {
+          tl.fromTo(
+            sel + "-w" + (i + 1),
+            { color: "rgba(247,240,224,0.5)", textShadow: "0 2px 12px rgba(0,0,0,0.5)" },
+            { color: "#f3d48e", textShadow: "0 0 22px rgba(243,212,142,0.6), 0 2px 12px rgba(0,0,0,0.5)", duration: 0.4, ease: "power2.out" },
+            Math.max(g.s, t - 0.05)
+          );
+        });
+        tl.to(sel, { opacity: 0, duration: 0.3, ease: "power2.in" }, g.e - 0.3);
+        tl.set(sel, { opacity: 0, visibility: "hidden" }, g.e);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

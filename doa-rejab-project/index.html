@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Doa Bulan Rejab</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --emerald: #0b3b2e;
+        --emerald-deep: #05201a;
+        --gold: #d9b56c;
+        --gold-light: #f3dca0;
+        --ivory: #f7f0e0;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--emerald-deep);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      #ground {
+        position: absolute;
+        inset: 0;
+        background: var(--emerald-deep);
+        z-index: 0;
+      }
+      #footage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        z-index: 1;
+      }
+      #frame,
+      #captions,
+      #closing {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        pointer-events: none;
+      }
+      #frame {
+        z-index: 5;
+      }
+      #captions {
+        z-index: 6;
+      }
+      #closing {
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="47"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="ground"></div>
+
+      <video
+        id="footage"
+        class="clip"
+        src="assets/footage.mp4"
+        data-start="0"
+        data-duration="40.86"
+        data-track-index="0"
+        muted
+        playsinline
+      ></video>
+
+      <div
+        id="frame"
+        data-composition-id="frame"
+        data-composition-src="compositions/frame.html"
+        data-start="0"
+        data-duration="40.9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="captions"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="40.9"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="closing"
+        data-composition-id="closing"
+        data-composition-src="compositions/closing.html"
+        data-start="39.8"
+        data-duration="7.2"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <audio
+        id="voice"
+        class="clip"
+        src="assets/voice-masjid.wav"
+        data-start="0"
+        data-duration="47"
+        data-track-index="4"
+        data-volume="1"
+        data-fade-out="2.5"
+      ></audio>
+
+      <audio
+        id="closing-pad"
+        class="clip"
+        src="assets/closing-pad.wav"
+        data-start="39.8"
+        data-duration="7.2"
+        data-track-index="5"
+        data-volume="0.35"
+        data-fade-in="0.4"
+        data-fade-out="1.6"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

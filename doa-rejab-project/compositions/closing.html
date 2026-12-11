@@ -1,0 +1,322 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Amiri";
+      src: url("assets/fonts/Amiri-Bold.ttf") format("truetype");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: "Cinzel";
+      src: url("assets/fonts/Cinzel.ttf") format("truetype");
+      font-weight: 400 900;
+    }
+    @font-face {
+      font-family: "Cormorant Garamond";
+      src: url("assets/fonts/CormorantGaramond-Italic.ttf") format("truetype");
+      font-weight: 300 700;
+      font-style: italic;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* The reveal: an eight-point star opening from the centre */
+    #cl-reveal {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(
+        50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%,
+        50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%
+      );
+    }
+    #cl-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 55% at 50% 42%, #12503f 0%, #0a3529 48%, #041a14 100%);
+    }
+    #cl-pattern {
+      position: absolute;
+      left: -270px;
+      top: -270px;
+      width: 1620px;
+      height: 2460px;
+      background-image: url("assets/img/pattern.svg");
+      background-size: 180px 180px;
+      opacity: 0.1;
+    }
+    #cl-glow {
+      position: absolute;
+      left: 140px;
+      top: 300px;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 220, 160, 0.2) 0%, rgba(243, 220, 160, 0) 65%);
+    }
+    #cl-ring {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #cl-border {
+      position: absolute;
+      left: 30px;
+      top: 30px;
+      width: 1020px;
+      height: 1860px;
+      border: 1.5px solid rgba(217, 181, 108, 0.75);
+      border-radius: 6px;
+    }
+    #cl-border-inner {
+      position: absolute;
+      left: 42px;
+      top: 42px;
+      width: 996px;
+      height: 1836px;
+      border: 1px solid rgba(217, 181, 108, 0.35);
+      border-radius: 4px;
+    }
+    .cl-lantern {
+      position: absolute;
+      top: 0;
+    }
+    .cl-lantern img {
+      display: block;
+      filter: drop-shadow(0 0 18px rgba(255, 196, 92, 0.55));
+    }
+    #cl-lantern-l {
+      left: 92px;
+    }
+    #cl-lantern-l img {
+      width: 96px;
+      height: 240px;
+    }
+    #cl-lantern-r {
+      left: 892px;
+    }
+    #cl-lantern-r img {
+      width: 80px;
+      height: 200px;
+    }
+    #cl-content {
+      position: absolute;
+      left: 0;
+      top: 500px;
+      width: 1080px;
+      text-align: center;
+    }
+    #cl-crescent {
+      display: block;
+      width: 84px;
+      height: 70px;
+      margin: 0 auto 6px;
+    }
+    #cl-ar {
+      font-family: "Amiri", serif;
+      font-weight: 700;
+      font-size: 76px;
+      line-height: 1.3;
+      color: #f3dca0;
+      text-shadow: 0 0 30px rgba(217, 181, 108, 0.45);
+      white-space: nowrap;
+    }
+    #cl-ms {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 40px;
+      color: #f7f0e0;
+      margin-top: 2px;
+    }
+    #cl-divider {
+      display: block;
+      width: 360px;
+      height: 22px;
+      margin: 26px auto 34px;
+    }
+    #cl-logos {
+      position: relative;
+      width: 1080px;
+      height: 300px;
+    }
+    #cl-logo-nabil {
+      position: absolute;
+      left: 214px;
+      top: 15px;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 3px rgba(217, 181, 108, 0.85),
+        0 16px 44px rgba(0, 0, 0, 0.45);
+    }
+    #cl-logo-salam-card {
+      position: absolute;
+      left: 520px;
+      top: 40px;
+      width: 330px;
+      height: 220px;
+      border-radius: 22px;
+      background: #fbf8f1;
+      box-shadow:
+        0 0 0 3px rgba(217, 181, 108, 0.85),
+        0 16px 44px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    #cl-logo-salam {
+      position: absolute;
+      left: 18px;
+      top: 14px;
+      width: 294px;
+      height: 192px;
+      object-fit: contain;
+    }
+    #cl-name {
+      font-family: "Cinzel", serif;
+      font-weight: 600;
+      font-size: 36px;
+      letter-spacing: 0.1em;
+      color: #f7f0e0;
+      margin-top: 46px;
+      white-space: nowrap;
+    }
+    #cl-role {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 29px;
+      color: #f3dca0;
+      margin-top: 6px;
+      white-space: nowrap;
+    }
+    #cl-fade {
+      position: absolute;
+      inset: 0;
+      background: #03130f;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="closing" data-width="1080" data-height="1920">
+    <div id="cl-reveal" data-layout-allow-overflow>
+      <div id="cl-bg"></div>
+      <div id="cl-pattern" data-layout-ignore></div>
+      <div id="cl-glow" data-layout-ignore></div>
+      <div id="cl-border" data-layout-ignore></div>
+      <div id="cl-border-inner" data-layout-ignore></div>
+      <div class="cl-lantern" id="cl-lantern-l" data-layout-ignore>
+        <img id="cl-lantern-l-img" src="assets/img/lantern.svg" alt="" />
+      </div>
+      <div class="cl-lantern" id="cl-lantern-r" data-layout-ignore>
+        <img id="cl-lantern-r-img" src="assets/img/lantern.svg" alt="" />
+      </div>
+
+      <div id="cl-content">
+        <img id="cl-crescent" src="assets/img/crescent.svg" alt="" />
+        <div id="cl-ar" dir="rtl" lang="ar" data-var-text="closingAr">اللَّهُمَّ بَلِّغْنَا رَمَضَانَ</div>
+        <div id="cl-ms" data-var-text="closingMs">Semoga Allah sampaikan kita ke Ramadhan</div>
+        <svg id="cl-divider" viewBox="0 0 360 22">
+          <path d="M0 11 H150 M210 11 H360" stroke="#d9b56c" stroke-width="1.5" />
+          <path d="M180 1 L190 11 L180 21 L170 11 Z" fill="none" stroke="#d9b56c" stroke-width="1.6" />
+          <path d="M180 6 L185 11 L180 16 L175 11 Z" fill="#d9b56c" />
+          <circle cx="158" cy="11" r="2.4" fill="#d9b56c" />
+          <circle cx="202" cy="11" r="2.4" fill="#d9b56c" />
+        </svg>
+        <div id="cl-logos">
+          <img id="cl-logo-nabil" src="assets/img/nabil-aviation.png" alt="Nabil Aviation" />
+          <div id="cl-logo-salam-card">
+            <img id="cl-logo-salam" src="assets/img/salam-automobile.png" alt="Salam Automobile" />
+          </div>
+        </div>
+        <div id="cl-name" data-var-text="name">MUHAMMAD NABIL AHNAF</div>
+        <div id="cl-role" data-var-text="role">Founder Salam Automobile &nbsp;|&nbsp; Owner Nabil Aviation</div>
+      </div>
+    </div>
+
+    <svg id="cl-ring" viewBox="0 0 1080 1920" data-layout-ignore>
+      <polygon
+        id="cl-ring-star"
+        fill="none"
+        stroke="#e2c27c"
+        stroke-width="5"
+        points=""
+      />
+    </svg>
+
+    <div id="cl-fade" data-layout-ignore></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Eight-point star (16 vertices) as clip-path, scaled from the centre.
+      const CX = 540, CY = 960;
+      const ptsAt = (R) => {
+        const p = [];
+        for (let i = 0; i < 16; i++) {
+          const a = (Math.PI / 8) * i - Math.PI / 2;
+          const r = i % 2 === 0 ? R : R * 0.72;
+          p.push([CX + r * Math.cos(a), CY + r * Math.sin(a)]);
+        }
+        return p;
+      };
+      const toClip = (R) =>
+        "polygon(" + ptsAt(R).map(([x, y]) => (x / 10.8).toFixed(3) + "% " + (y / 19.2).toFixed(3) + "%").join(", ") + ")";
+      const toPoints = (R) => ptsAt(R).map(([x, y]) => x.toFixed(1) + "," + y.toFixed(1)).join(" ");
+
+      const st = { r: 0 };
+      const ring = document.getElementById("cl-ring-star");
+      const reveal = document.getElementById("cl-reveal");
+      const apply = () => {
+        reveal.style.clipPath = toClip(st.r);
+        ring.setAttribute("points", toPoints(st.r + 6));
+      };
+      apply();
+      tl.fromTo(
+        st,
+        { r: 0 },
+        { r: 1700, duration: 1.25, ease: "power3.inOut", onUpdate: apply },
+        0.15
+      );
+      tl.fromTo("#cl-ring-star", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power1.in" }, 1.1);
+
+      // Background pattern drifts slowly
+      tl.fromTo("#cl-pattern", { rotation: 0, scale: 1.05 }, { rotation: 8, scale: 1, duration: 7, ease: "none" }, 0);
+      tl.fromTo("#cl-glow", { opacity: 0.4, scale: 0.85 }, { opacity: 1, scale: 1.05, duration: 4, ease: "sine.inOut" }, 0.6);
+
+      // Lanterns sway
+      tl.fromTo(
+        "#cl-lantern-l-img",
+        { rotation: -2.6, transformOrigin: "50% 0%" },
+        { rotation: 2.6, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 2, transformOrigin: "50% 0%" },
+        0
+      );
+      tl.fromTo(
+        "#cl-lantern-r-img",
+        { rotation: 2.2, transformOrigin: "50% 0%" },
+        { rotation: -2.2, duration: 2.1, ease: "sine.inOut", yoyo: true, repeat: 2, transformOrigin: "50% 0%" },
+        0
+      );
+
+      // Content
+      tl.fromTo("#cl-crescent", { opacity: 0, y: -20, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "back.out(1.6)" }, 0.85);
+      tl.fromTo("#cl-ar", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.0, ease: "power3.out" }, 0.95);
+      tl.fromTo("#cl-ms", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 1.25);
+      tl.fromTo("#cl-divider", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.9, ease: "power2.out" }, 1.5);
+      tl.fromTo("#cl-logo-nabil", { opacity: 0, scale: 0.8, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 1.0, ease: "back.out(1.5)" }, 1.75);
+      tl.fromTo("#cl-logo-salam-card", { opacity: 0, scale: 0.85, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 1.0, ease: "back.out(1.5)" }, 1.95);
+      tl.fromTo("#cl-name", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power3.out" }, 2.35);
+      tl.fromTo("#cl-role", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 2.65);
+
+      // Gentle settle, then fade out at the very end
+      tl.fromTo("#cl-content", { scale: 1 }, { scale: 1.025, duration: 4, ease: "sine.inOut" }, 2.6);
+      tl.fromTo("#cl-fade", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.in" }, 6.3);
+
+      window.__timelines["closing"] = tl;
+    })();
+  </script>
+</template>
