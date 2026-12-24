@@ -13,7 +13,7 @@ SP=[('visit','Visit Malaysia','787-9','Bunga raya, Menara Berkembar, wau dan bur
     ('warisan','Warisan Melayu','A350-1000','Songket emas dan pucuk rebung pada merah manggis',(246,234,226),(122,22,46)),
     ('hajj','Hajj & Umrah','A330-900neo','Kubah Hijau, geometri Islam dan jalur kiswah',(232,240,232),(12,84,62)),
     ('city','Salam City','A350-900','Live With Barakah, bandar kita di badan pesawat',(234,242,234),(15,67,53)),
-    ('auto','Salam Automobile','A330-300','Hitam dan emas, cahaya kereta di jalan malam',(240,236,226),(40,34,26))]
+    ('auto','Salam Automobile','A330-300','Hitam berkilat, jalan raya emas dari sayap ke ekor',(240,236,226),(40,34,26))]
 R=W+'../'  # unused
 REPO='/home/user/PA-Nabil-Ahnaf/2026-12-24_salam-city-airlines/rujukan/'
 E9=9999
