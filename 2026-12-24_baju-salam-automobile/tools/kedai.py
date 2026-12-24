@@ -29,12 +29,19 @@ table{{position:absolute;left:118mm;top:30mm;width:167mm;border-collapse:collaps
 td:first-child{{width:30mm}}b{{display:block;width:23mm;height:23mm;border-radius:2mm}}h2{{font:600 11.5pt Ar;letter-spacing:-.005em}}td span{{display:block;font-size:9pt;color:#3f444d;margin-top:1mm;line-height:1.4}}
 td:last-child{{width:56mm;font-size:9.5pt;line-height:1.55;color:#16181c;white-space:nowrap}}td:last-child em{{font-style:normal;display:inline-block;width:16mm;color:#5b616b}}
 i{{display:inline-block;width:4mm;height:4mm;border-radius:50%;margin-right:1.6mm;vertical-align:-.7mm}}"""
-nx,lx,cy=32,165,98
-l,lh=art_logo(lx,cy-LW*606.4/1007.1/2,LW);n,nh=art_name(nx,cy-NW*19.4/177.5/2,NW)
+# depan: logo kiri, nama kanan, poket bawah nama (dilihat dari depan); jarak ikut design
+import re as _re
+from compose import ppath,PX,PY,PWD,PHT
+MMU=115/PWD                                             # mm bagi satu unit design (poket 11.5 cm)
+lx,nx=28,172;ny=57                                     # ny = garis dasar nama
+l,lh=art_logo(lx,62,LW);n,nh=art_name(nx,ny-NW*19.1/177.5,NW)
+px=nx+NW/2;py=ny+(PY-700)*MMU
+pk=f'<g transform="translate({px} {py}) scale({MMU}) translate({-PX} {-PY})" fill="none" stroke="#8b9099"><path d="{ppath()}Z" stroke-width=".7"/><path d="{ppath(4.5,1)}M{PX-PWD/2+5} {PY+44}H{PX+PWD/2-5}" stroke-width=".5" stroke-dasharray="4 2.4"/></g>'
 b,bh=art_back(8.5,62,BW)
 foot=[('p',12,190,warna),('p',235,190,'Skala Sebenar: 5 cm')]
 h=f'<!doctype html><meta charset=utf-8><title>Sulaman Kemeja Salam Automobile</title><style>{css}</style>'
-h+=pg(BD,l+n+bar(235,187),[('h1',12,9.5,'Kemeja: Bahagian Depan'),('p',nx,cy+38,'Nama, Dada Kanan<br>Lebar 10 cm'),('p',lx,cy+38,'Logo, Dada Kiri<br>Lebar 10 cm')]+foot)
+foot1=[('p',12,190,warna),('p',100,190,'Skala Sebenar: 5 cm')]
+h+=pg(BD,l+n+pk+bar(100,187),[('h1',12,9.5,'Kemeja: Bahagian Depan'),('p',12,17.5,'Kiri Dan Kanan Dilihat Dari Depan Baju'),('p',lx,130,'Logo, Sebelah Kiri<br>Lebar 10 cm'),('p',nx,ny-29,'Nama, Sebelah Kanan, Atas Poket<br>Lebar 10 cm'),('p',px-46,py+58,'Poket, Bawah Nama<br>11.5 cm x 13 cm')]+foot1)
 h+=pg(BH,b+bar(235,187),[('h1',12,9.5,'Kemeja: Bahagian Belakang'),('p',8.5,62+bh+9,'Tengah Belakang, Atas Garis Emas<br>Lebar 28 cm')]+foot)
 im=page(('','kemeja_f_gelap','kemeja_b_gelap'))
 h+=f'<section class="t"><img src="{im}"><h1 style="left:12mm;top:9.5mm">Kedudukan Pada Baju</h1><p style="left:7.5mm;width:138mm;top:195.5mm;text-align:center">Depan</p><p style="right:7.5mm;width:138mm;top:195.5mm;text-align:center">Belakang</p></section>'
@@ -44,7 +51,7 @@ from PIL import Image
 def kod(c):
     r=tuple(int(c[i:i+2],16) for i in(1,3,5));m=max(r)/255;k=[round(100*(1-v/255/m)) for v in r]+[round(100*(1-m))]
     return c.upper(),' '.join(map(str,r)),' '.join(map(str,k))
-W=[(BD,'Arang','Kain badan dan lengan'),(BH,'Hitam','Kain bahu, kolar dan<br>bahagian atas belakang'),(GD,'Emas','Garis bahu, garis belakang, simbol S<br>dan garis tepi Automobile'),(WH,'Putih Lembut','Nama, tulisan Salam Automobile,<br>simbol A dan tagline'),(BT,'Kelabu Gelap','Butang')]
+W=[(BD,'Arang','Kain badan, lengan dan poket'),(BH,'Hitam','Kain bahu, kolar dan<br>bahagian atas belakang'),(GD,'Emas','Garis bahu, garis belakang, simbol S<br>dan garis tepi Automobile'),(WH,'Putih Lembut','Nama, tulisan Salam Automobile,<br>simbol A dan tagline'),(BT,'Kelabu Gelap','Butang')]
 rows=''
 for c,n,u in W:
     x,r,k=kod(c);print(n,x,'RGB',r,'CMYK',k)

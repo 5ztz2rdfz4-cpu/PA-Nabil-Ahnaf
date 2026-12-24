@@ -6,4 +6,6 @@
 - `logo-vektor/`: logo SVG untuk kain gelap dan kain cerah.
 - `tools/`: skrip yang menghasilkan gambar dan PDF.
 
-Keputusan design: ketiga-tiga baju berkolar, semua tema gelap (bukan putih atau krim), nama di dada kanan, logo di dada kiri, tagline "Your Trusted Automotive Partner" di belakang.
+Keputusan design: ketiga-tiga baju berkolar, semua tema gelap (bukan putih atau krim), tagline "Your Trusted Automotive Partner" di belakang.
+
+Kemeja (dilihat dari depan): logo sebelah kiri, nama sebelah kanan, satu poket di bawah nama.
