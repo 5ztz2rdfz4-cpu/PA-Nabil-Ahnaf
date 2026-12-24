@@ -15,6 +15,9 @@ def go(n):
         x,y,w,h,s=st[i]
         if max(w,h)>90 and s>500 and not(w<45 and y>700): keep[l==i]=1;print(n,'jalur',st[i].tolist())
     r=r*cv2.GaussianBlur(cv2.dilate(keep,np.ones((3,3))),(0,0),1);r=np.clip(r*1.15,0,1)
+    # sambung jalur sampai ke tepi kain
+    core=cv2.erode((a[:,:,0]>.9).astype(np.uint8),np.ones((11,11)));_,lb=cv2.distanceTransformWithLabels(1-core,cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)
+    yy,xx=np.where(core>0);lut=np.zeros(lb.max()+1,np.float32);lut[lb[yy,xx]]=r[yy,xx];r=np.where(core>0,r,lut[lb]).astype(np.float32)
     r=cv2.morphologyEx(r,cv2.MORPH_CLOSE,np.ones((5,5)));r=cv2.GaussianBlur(r,(0,0),2.2);r=np.clip((r-.32)/.36,0,1);r=r*r*(3-2*r);r=cv2.GaussianBlur(r,(0,0),.6)
     fill=cv2.inpaint((Y*255).astype(np.uint8),(cv2.dilate(r,np.ones((7,7)))>.05).astype(np.uint8),5,cv2.INPAINT_TELEA).astype(np.float32)/255
     ref=np.percentile(Y[(a[:,:,0]>.9)&(Y>.6)],80);s=np.clip(fill/ref,0,1.08)
