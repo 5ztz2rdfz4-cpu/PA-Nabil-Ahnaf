@@ -81,9 +81,11 @@ def solid():
     # airport
     s+=p(AIRP,'#9fae7e')+p(APRON,'#b9bcc0')+p(TWY,'#8f9398')+p(R1,'#43464c')+p(R2,'#43464c')+p(TERM,'#f7f7f5')
     for g in MRO+CARGO: s+=p(g.buffer(3),'#b4b8ba')+p(g,'#eef1f3')
-    for g in (SPK,SPN): s+=p(g,'#7fae62')+p(affinity.scale(g,.86,.3),'#e6dcc3')+p(affinity.translate(affinity.scale(g,.5,.16),0,0),'#ffffff')
+    for g in (SPK,SPN): s+=p(g,'#7fae62')
+    for g in SPD: s+=p(affinity.translate(g,1.2,1),'#4a5550',op=.6)+p(g,'#f4ead2')
+    for g in SPC: s+=p(g,'#a9adae')
     # circuit
-    s+=p(TRACK.buffer(16).intersection(B),'#6f9a5a')+p(TRACK,'none','#eae4d6',9)+p(TRACK,'none','#43464c',4.6)+p(affinity.translate(affinity.rotate(box(-22,-3,22,3),52),1652,2106),'#f3f3f0')
+    s+=p(TRACK.buffer(16).intersection(B),'#6f9a5a')+p(TRACK,'none','#eae4d6',9)+p(TRACK,'none','#43464c',4.6)+p(affinity.translate(affinity.rotate(box(-30,-2.6,30,2.6),3.5),1640,2050.5),'#f3f3f0')
     # roads
     for r in XR: s+=p(r.intersection(B.buffer(2)),'none','#dcdad2',3.6)
     s+=p(BLVD,'none','#5f9450',9)+p(BLVD,'none','#e7e3d8',6.4)+p(BLVD,'none','#5f9450',1.4)
