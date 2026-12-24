@@ -36,8 +36,11 @@ letak('pop', n(45.2) + .1, -14); letak('click-soft', n(48), -4); letak('ping', n
 # montaj + logo akhir
 for i in range(7): letak('whoosh-short', n(48.5 + i / 2), -12, (-1) ** i * .45, laju=1 + .04 * i)
 letak('riser', n(52), -13, dur=1.6, akhir=True); letak('impact-bass-2', n(52), -4); letak('sparkle', n(52) + .55, -12); letak('ping', n(52) + .95, -20)
+# pena emas menulis: desir + percik, baris jatuh
+letak('whoosh-short', .3, -20, .4); letak('whoosh-short', .95, -20, .1); letak('sparkle', 1.35, -20)
+for t, p in [(.42, .4), (.62, .15), (.86, -.05), (1.0, .2), (1.18, -.1), (1.3, -.3), (1.52, -.45)]: letak('pop', t, -25, p, laju=1.15)
 # suara
-v = muat(SU); v = sosfilt(butter(2, 85, 'hp', fs=sr, output='sos'), v); v /= np.abs(v).max(); suara = np.zeros((2, L)); t0 = .16; kk = np.argmax(np.abs(v).max(0) > .06); v = v[:, max(0, kk - int(.02 * sr)):]; i = int(t0 * sr); suara[:, i:i + v.shape[1]] = v
+v = muat(SU); v = sosfilt(butter(2, 85, 'hp', fs=sr, output='sos'), v); v /= np.abs(v).max(); suara = np.zeros((2, L)); t0 = .15; kk = np.argmax(np.abs(v).max(0) > .06); v = v[:, max(0, kk - int(.02 * sr)):]; i = int(t0 * sr); suara[:, i:i + v.shape[1]] = v
 gema = np.zeros_like(suara)                                   # gema ruang ringkas supaya salam terasa megah
 for d, g, c in [(.071, .16, 0), (.103, .15, 1), (.151, .12, 0), (.211, .10, 1), (.31, .07, 0), (.43, .05, 1)]: k = int(d * sr); gema[c, k:] += suara[c, :-k] * g; gema[1 - c, k:] += suara[1 - c, :-k] * g * .5
 suara = suara + sosfilt(butter(1, 5200, 'lp', fs=sr, output='sos'), gema)
