@@ -1,0 +1,8 @@
+# Baju Salam Automobile
+
+- `Baju-Salam-Automobile-Depan-Belakang.pdf`: tiga baju, depan dan belakang, untuk designer.
+- `gambar-baju/`: gambar setiap baju berasingan.
+- `logo-vektor/`: logo SVG untuk kain gelap dan kain cerah.
+- `tools/`: skrip yang menghasilkan gambar dan PDF.
+
+Keputusan design: ketiga-tiga baju berkolar, kemeja tema gelap (bukan putih), nama di dada kanan, logo di dada kiri, tagline "Your Trusted Automotive Partner" di belakang.
