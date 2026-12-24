@@ -1,3 +1,4 @@
+import re
 import cv2,numpy as np,math,sys,functools,subprocess,os
 from PIL import Image,ImageDraw,ImageFont
 W='/tmp/claude-0/s/000635512905/scratchpad/'; V=W+'vid/'; FPS=24; FW,FH=1920,1080
@@ -11,10 +12,13 @@ def back(x,s=1.6): x-=1; return 1+(s+1)*x**3+s*x*x
 def lerp(a,b,k): return a+(b-a)*k
 @functools.lru_cache(512)
 def font(wt,size): return ImageFont.truetype(W+f'fonts/Montserrat-{wt}.ttf',size)
+def cap(s):
+    # every on-screen word starts with a capital; units stay as they are
+    return ' '.join(w if re.fullmatch(r'(km|m)²?[,.]?',w) else re.sub(r'(^|(?<=[-(·]))([a-z])(?=[A-Za-z]|$)',lambda q:q.group(2).upper(),w) for w in s.split(' '))
 @functools.lru_cache(1024)
 def text(s,wt,size,col=(255,255,255),track=0.0,shadow=0):
     """RGBA float premultiplied-ready (BGR order) image of a line of text; origin = (pad, baseline box)"""
-    f=font(wt,size); tr=track*size; xs=[]; x=0
+    s=cap(s); f=font(wt,size); tr=track*size; xs=[]; x=0
     for i,c in enumerate(s): xs.append(x); x+=f.getlength(s[i:i+2])-f.getlength(s[i+1:i+2])+tr if i+1<len(s) else f.getlength(c)
     pad=24; w=int(x)+2*pad+2; h=int(size*1.36)+2*pad
     m=Image.new('L',(w*2,h*2),0); d=ImageDraw.Draw(m); f2=font(wt,size*2)

@@ -41,5 +41,5 @@ tl.fromTo("#r2",{{opacity:0,y:10}},{{opacity:1,y:0,duration:.35,ease:"power3.out
 tl.fromTo("#shine",{{backgroundPosition:"100% 0"}},{{backgroundPosition:"-50% 0",duration:.9,ease:"power2.inOut"}},2.25);
 tl.fromTo("#logo",{{y:0}},{{y:-8,duration:1.8,ease:"sine.inOut",immediateRender:false}},1.5);
 tl.seek(0);window.go=t=>{{tl.seek(t,false);return 1}};</script>'''
-open(W+'/vid/outro_city.html','w').write(html('city','ISLAMIK &nbsp;·&nbsp; MODEN &nbsp;·&nbsp; MELAYU','Visualisasi konsep &nbsp;·&nbsp; Labu, Negeri Sembilan'))
-open(W+'/vid/outro_air.html','w').write(html('airlines','ENAM JENIS PESAWAT &nbsp;·&nbsp; SATU IDENTITI','Visualisasi konsep'))
+open(W+'/vid/outro_city.html','w').write(html('city','ISLAMIK &nbsp;·&nbsp; MODEN &nbsp;·&nbsp; MELAYU','Visualisasi Konsep &nbsp;·&nbsp; Labu, Negeri Sembilan'))
+open(W+'/vid/outro_air.html','w').write(html('airlines','ENAM JENIS PESAWAT &nbsp;·&nbsp; SATU IDENTITI','Visualisasi Konsep'))
