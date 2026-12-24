@@ -27,7 +27,7 @@ export class Laptop {
     this.glo = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), asas({ color: new THREE.Color(0xffb53a).multiplyScalar(.62) }), all.length); all.forEach(([x, z, a, b], i) => { im.setMatrixAt(i, M.compose(new THREE.Vector3(x, 5, z), q, new THREE.Vector3(a, b, 90))); this.glo.setMatrixAt(i, M.compose(new THREE.Vector3(x, .9, z), q, new THREE.Vector3(a + 7, b + 7, 1))) }); base.add(im, this.glo);
     lid.add(mesh(slab(w, h, 26, LT, 5, 14), bahan.emas, 0, cy, 0), mesh(flat(w - 7, h - 7, 25), asas({ color: 0x050506 }), 0, cy, f + .6)); const bk = mesh(flat(w - 9, h - 9, 25), std({ color: 0x2b2e35, metalness: .65, roughness: .28 }), 0, cy, -f - .6); bk.rotation.y = PI; lid.add(bk);
     this.skrin = asas({ map: null }); lid.add(mesh(flat(w - bz * 2, h - bz * 2, 14), this.skrin, 0, cy, f + 1.8)); this.gt = kilau(); this.kl = asas({ map: this.gt, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }); lid.add(mesh(flat(w - bz * 2, h - bz * 2, 14), this.kl, 0, cy, f + 4));
-    const lg = mesh(new THREE.PlaneGeometry(480, 480 * logoT.image.height / logoT.image.width), asas({ map: logoT, transparent: true }), 0, cy, -f - 3); lg.rotation.y = PI; lid.add(lg);
+    const lg = mesh(new THREE.PlaneGeometry(480, 480 * logoT.image.height / logoT.image.width), asas({ map: logoT, transparent: true }), 0, cy, -f - 3); lg.rotation.y = PI; lid.add(lg); this.lg = lg;
     this.sinar = cahaya(1700, 900, 0xffc86a, 0); this.sinar.position.set(0, 10, 420); this.sinar.rotation.x = -PI / 2; base.add(this.sinar);
   }
   layar(t) { if (this.skrin.map !== t) { const n = !this.skrin.map; this.skrin.map = t; if (n) this.skrin.needsUpdate = true } }
