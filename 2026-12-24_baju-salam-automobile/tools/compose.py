@@ -27,6 +27,8 @@ ART={
  'polo_b':[('print',swoosh(True)),('print',place(832,540,600,('salam','auto'),GD,'#fff',WORD)+tagline(832,664,600,'#fff'))],
  'cotton_f':[('sulam',place(1108,600,186,('mark','salam','auto'),GL,INK,LOCK)+name(560,614,27,INK)[0])],
  'cotton_b':[('print',place(832,700,620,('mark','salam','auto'),GL,INK,LOCK)+tagline(832,948,620,INK))],
+ 'cotton_f_gelap':[('sulam',place(1108,600,186,('mark','salam','auto'),GD,'#f4f3ef',LOCK)+name(560,614,27,'#f4f3ef')[0])],
+ 'cotton_b_gelap':[('print',place(832,700,620,('mark','salam','auto'),GD,'#fff',LOCK)+tagline(832,948,620,'#fff'))],
  'kemeja_f_gelap':[('sulam',place(1096,684,180,('mark','salam','auto'),GD,'#f4f3ef',LOCK)+name(566,698,26,'#f4f3ef')[0])],
  'kemeja_b_gelap':[('sulam',place(832,360,520,('salam','auto'),GD,'#f4f3ef',WORD)+tagline(832,468,520,'#f4f3ef'))],
  'kemeja_f':[('sulam',place(1096,684,180,('mark','salam','auto'),GL,INK,LOCK)+name(566,698,26,INK)[0])],
