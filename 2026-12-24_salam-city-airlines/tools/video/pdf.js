@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});await p.goto('file://'+__dirname+'/book.html');await p.evaluate(()=>document.fonts.ready);
+const o=await p.evaluate(()=>[...document.querySelectorAll('.p')].map((e,i)=>[...e.querySelectorAll('h1,h2,span,b,p,.d,.k,.m')].filter(x=>{const r=x.getBoundingClientRect(),q=e.getBoundingClientRect();return r.right>q.right-60||r.bottom>q.bottom-30||r.left<q.left+60}).map(x=>i+1+':'+x.textContent.slice(0,40))).flat());console.log('overflow',o);
+await p.pdf({path:'salam-airlines-buku-livery.pdf',width:'1920px',height:'1080px',printBackground:true,preferCSSPageSize:true});await b.close()})()
