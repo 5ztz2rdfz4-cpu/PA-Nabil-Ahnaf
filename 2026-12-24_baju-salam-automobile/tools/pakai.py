@@ -59,6 +59,6 @@ if __name__=='__main__':
     n=sys.argv[1];im=cv2.imread(f'raw/pakai_{n}.png')[:,:,:3]
     im=head(im)
     if n=='polo': im=rename(im,(590,1080,800,1170),'#f1f1ef',dark=True)
-    if n=='kemeja': im=rename(im,(612,1118,832,1212),'#f1f1ef',dark=True)
+    if n=='kemeja': im=rename(im,(1095,1068,1275,1126),'#f1f1ef',dark=True)
     if n=='cotton': im=rename(im,(602,1098,818,1184),'#f1f1ef',dark=True)
     cv2.imwrite(f'out/pakai_{n}.png',im)
