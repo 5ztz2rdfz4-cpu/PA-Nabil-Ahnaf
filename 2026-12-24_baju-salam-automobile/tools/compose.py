@@ -22,6 +22,34 @@ def swoosh(mir=False):
     lines=''.join(f'<path d="M{x} 2090L{x+680} 1090" stroke="#fff" stroke-width="2.2" stroke-opacity=".05"/>' for x in range(-460,1500,22))
     g=f'<clipPath id="p"><path d="{pan}"/></clipPath><path d="{pan}" fill="#8f98a8" fill-opacity=".13"/><g clip-path="url(#p)">{lines}</g><path d="{band}" fill="{GD}"/>'
     return f'<g transform="translate({W} 0) scale(-1 1)">{g}</g>' if mir else g
+PX,PY,PWD,PHT=1098,729,207,234                       # poket: tengah atas (x,y), 11.5 x 13 cm
+def ppath(i=0,top=0):
+    # bentuk poket: bucu bawah tirus ke tengah; i = jarak ke dalam
+    l,r,t=PX-PWD/2+i,PX+PWD/2-i,PY+top;b=PY+PHT-34;q=10
+    k=i*.32
+    return f'M{l} {t}C{l+.8} {t+70} {l+1.6} {b-70} {l+1.2} {b-q-k}Q{l+1.2} {b-k} {l+q+1} {b+q*.32-k}L{PX-9} {PY+PHT-i*1.06-3}Q{PX} {PY+PHT-i*1.06+.5} {PX+9} {PY+PHT-i*1.06-3}L{r-q-1} {b+q*.32-k}Q{r-1.2} {b-k} {r-1.2} {b-q-k}C{r-1.6} {b-70} {r-.8} {t+70} {r} {t}'
+def pocket(c,Y,q):
+    # panel poket daripada kain yang sama: lipatan lebih rata, bayang nipis, jahitan tepi
+    H2,W2=Y.shape;R=lambda sv,nm:render(sv,f'art/{nm}.png')
+    M=R(f'<path d="{ppath()}Z" fill="#fff"/>','pk_m')[:,:,3]
+    yy,xx=np.mgrid[0:H2,0:W2].astype(np.float32)
+    Lb=cv2.resize(cv2.GaussianBlur(q,(0,0),16),(W2,H2));mu=Lb[M>.5].mean()
+    hem=np.clip(1-np.abs((yy/S-PY)-2)/3,0,1)                       # lipatan mulut poket kena cahaya
+    sh=(mu/np.maximum(Lb,.02))**.80*1.13
+    b=cv2.GaussianBlur(M,(0,0),2.0);gx=cv2.Sobel(b,cv2.CV_32F,1,0);gy=cv2.Sobel(b,cv2.CV_32F,0,1)
+    bev=np.clip((gx*.5+gy)*.55,-.22,.22)+hem*.10
+    wv=(np.sin((yy/S-PY)/34+xx/S/60)*.012+np.sin(xx/S/23)*.008)     # kain tak rata betul
+    pn=c*(sh*(1+bev+wv))[:,:,None]
+    sd=cv2.GaussianBlur(np.roll(M,(7,4),(0,1)),(0,0),6)*.55;ct=cv2.GaussianBlur(cv2.dilate(M,np.ones((3,3))),(0,0),1.6)*.62
+    out=c*(1-np.maximum(sd,ct)*(1-M))[:,:,None]
+    out=out*(1-M[:,:,None])+pn*M[:,:,None]
+    hy=PY+44;st='fill="none" stroke-linecap="round" stroke-width="1.5" stroke-dasharray="5.2 2.6"'
+    tack=''.join(f'<path d="M{x} {PY+2}h9M{x} {PY+4.4}h9M{x} {PY+6.8}h9M{x} {PY+9.2}h9" stroke-width="1.1"/>' for x in (PX-PWD/2+2.5,PX+PWD/2-11.5))
+    sew=f'<path d="{ppath(4.5,1)}" {st}/><path d="M{PX-PWD/2+5} {hy}Q{PX} {hy+1.6} {PX+PWD/2-5} {hy}" {st}/>'+tack
+    D=R(f'<g stroke="#000" transform="translate(.7 1.1)">{sew}</g>','pk_d')[:,:,3:]*.55
+    T=R(f'<g stroke="#fff">{sew}</g>','pk_t')[:,:,3:]*.80
+    out=out*(1-D);th=np.array([0x5a,0x54,0x52],np.float32)/255
+    return out*(1-T)+th*T
 ART={
  'polo_f':[('print',swoosh()),('print',place(1112,590,186,('mark','salam','auto'),GD,'#fff',LOCK)+name(553,604,27,'#fff')[0])],
  'polo_b':[('print',swoosh(True)),('print',place(832,540,600,('salam','auto'),GD,'#fff',WORD)+tagline(832,664,600,'#fff'))],
@@ -29,7 +57,7 @@ ART={
  'cotton_b':[('print',place(832,700,620,('mark','salam','auto'),GL,INK,LOCK)+tagline(832,948,620,INK))],
  'cotton_f_gelap':[('sulam',place(1108,600,186,('mark','salam','auto'),GD,'#f4f3ef',LOCK)+name(560,614,27,'#f4f3ef')[0])],
  'cotton_b_gelap':[('print',place(832,700,620,('mark','salam','auto'),GD,'#fff',LOCK)+tagline(832,948,620,'#fff'))],
- 'kemeja_f_gelap':[('sulam',place(1096,684,180,('mark','salam','auto'),GD,'#f4f3ef',LOCK)+name(566,698,26,'#f4f3ef')[0])],
+ 'kemeja_f_gelap':[('poket',''),('sulam',place(568,684,180,('mark','salam','auto'),GD,'#f4f3ef',LOCK)+name(PX,700,26,'#f4f3ef')[0])],
  'kemeja_b_gelap':[('sulam',place(832,360,520,('salam','auto'),GD,'#f4f3ef',WORD)+tagline(832,468,520,'#f4f3ef'))],
  'kemeja_f':[('sulam',place(1096,684,180,('mark','salam','auto'),GL,INK,LOCK)+name(566,698,26,INK)[0])],
  'kemeja_b':[('sulam',place(832,392,380,('salam','auto'),GD,'#fff',WORD))],
@@ -50,6 +78,8 @@ def run(n):
     gx=cv2.Sobel(Yb,cv2.CV_32F,1,0,ksize=3);gy=cv2.Sobel(Yb,cv2.CV_32F,0,1,ksize=3)
     dark=np.median(Y[int(H*S*.45):int(H*S*.6),int(W*S*.4):int(W*S*.6)])<.4
     for i,(mode,svg) in enumerate(ART[n]):
+        if mode=='poket':
+            c=pocket(c,Y,q);Y=cv2.cvtColor(c.astype(np.float32),cv2.COLOR_BGR2GRAY);continue
         A=render(svg,f'art/{n}_{i}.png')
         yy,xx=np.mgrid[0:H*S,0:W*S].astype(np.float32);k=900 if dark else 500
         A=cv2.remap(A,(xx+np.clip(gx*k,-4,4)).astype(np.float32),(yy+np.clip(gy*k,-4,4)).astype(np.float32),cv2.INTER_LINEAR)
@@ -78,4 +108,5 @@ def white_neutral(c):
 def dark_match(c):
     hsv=cv2.cvtColor(c,cv2.COLOR_BGR2HSV);w=np.clip((.45-hsv[:,:,2])/.12,0,1)*np.clip((.35-hsv[:,:,1])/.15,0,1)
     w=w[:,:,None];return (c*(1-w)+c*.74*w).astype(np.float32)
-for n in (sys.argv[1:] or ART): run(n)
+if __name__=='__main__':
+    for n in (sys.argv[1:] or ART): run(n)
