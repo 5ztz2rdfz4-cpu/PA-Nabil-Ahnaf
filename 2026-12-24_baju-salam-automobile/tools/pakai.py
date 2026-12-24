@@ -60,5 +60,5 @@ if __name__=='__main__':
     im=head(im)
     if n=='polo': im=rename(im,(590,1080,800,1170),'#f1f1ef',dark=True)
     if n=='kemeja': im=rename(im,(612,1118,832,1212),'#f1f1ef',dark=True)
-    if n=='cotton' and len(sys.argv)>2: im=rename(im,tuple(map(int,sys.argv[2].split(','))),'#24262c',dark=False)
+    if n=='cotton': im=rename(im,(602,1098,818,1184),'#f1f1ef',dark=True)
     cv2.imwrite(f'out/pakai_{n}.png',im)
