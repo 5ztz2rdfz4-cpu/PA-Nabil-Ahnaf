@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Archivo;src:url(/Archivo.ttf);font-weight:100 900;font-stretch:62% 125%}body{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import { Penyaji } from './enjin.js'; import { mula, Filem, setKick } from './babak.js';
+const q = new URLSearchParams(location.search), W = +q.get('w'), H = +q.get('h'), S = +(q.get('s') || 1), c = document.getElementById('c'); window.ralat = null; addEventListener('unhandledrejection', e => window.ralat = String(e.reason?.stack || e.reason));
+await Promise.all([600, 700, 800].flatMap(w => ['normal', 'expanded'].map(s => new FontFace('Archivo', 'url(/Archivo.ttf)', { weight: '100 900', stretch: '62% 125%' }).load().then(f => document.fonts.add(f))))); 
+const P = new Penyaji(c, W * S, H * S); setKick(await (await fetch('/kick.json')).json()); await mula(P.R, H > W, W / H); const F = new Filem();
+window.lukis = async (t, a, b, kual = .96) => { await F.sedia(t); const N = F.sampel(t) ? b : a; P.bingkai(t, N, F.sampel(t) ? .5 / 30 : .4 / 30, ts => F.lukis(ts), tt => F.pasca(tt)); return c.toDataURL('image/jpeg', kual).slice(23) }; window.sedia = true;
+</script>
