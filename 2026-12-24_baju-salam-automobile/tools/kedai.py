@@ -33,31 +33,14 @@ i{{display:inline-block;width:4mm;height:4mm;border-radius:50%;margin-right:1.6m
 import re as _re
 from compose import ppath,PX,PY,PWD,PHT
 MMU=115/PWD                                             # mm bagi satu unit design (poket 11.5 cm)
-lx,nx=28,172;ny=57                                     # ny = garis dasar nama
-l,lh=art_logo(lx,62,LW);n,nh=art_name(nx,ny-NW*19.1/177.5,NW)
+lx,nx=30,167;ny=107                                     # ny = garis dasar nama
+l,lh=art_logo(lx,72,LW);n,nh=art_name(nx,ny-NW*19.1/177.5,NW)
 px=nx+NW/2;py=ny+(PY-700)*MMU
 pk=f'<g transform="translate({px} {py}) scale({MMU}) translate({-PX} {-PY})" fill="none" stroke="#8b9099"><path d="{ppath()}Z" stroke-width=".7"/><path d="{ppath(4.5,1)}M{PX-PWD/2+5} {PY+44}H{PX+PWD/2-5}" stroke-width=".5" stroke-dasharray="4 2.4"/></g>'
 b,bh=art_back(8.5,62,BW)
 foot=[('p',12,190,warna),('p',235,190,'Skala Sebenar: 5 cm')]
-h=f'<!doctype html><meta charset=utf-8><title>Sulaman Kemeja Salam Automobile</title><style>{css}</style>'
-foot1=[('p',12,190,warna),('p',100,190,'Skala Sebenar: 5 cm')]
-h+=pg(BD,l+n+pk+bar(100,187),[('h1',12,9.5,'Kemeja: Bahagian Depan'),('p',12,17.5,'Kiri Dan Kanan Dilihat Dari Depan Baju'),('p',lx,130,'Logo, Sebelah Kiri<br>Lebar 10 cm'),('p',nx,ny-29,'Nama, Sebelah Kanan, Atas Poket<br>Lebar 10 cm'),('p',px-46,py+58,'Poket, Bawah Nama<br>11.5 cm x 13 cm')]+foot1)
-h+=pg(BH,b+bar(235,187),[('h1',12,9.5,'Kemeja: Bahagian Belakang'),('p',8.5,62+bh+9,'Tengah Belakang, Atas Garis Emas<br>Lebar 28 cm')]+foot)
-im=page(('','kemeja_f_gelap','kemeja_b_gelap'))
-h+=f'<section class="t"><img src="{im}"><h1 style="left:12mm;top:9.5mm">Kedudukan Pada Baju</h1><p style="left:7.5mm;width:138mm;top:195.5mm;text-align:center">Depan</p><p style="right:7.5mm;width:138mm;top:195.5mm;text-align:center">Belakang</p></section>'
-
-import io
-from PIL import Image
-def kod(c):
-    r=tuple(int(c[i:i+2],16) for i in(1,3,5));m=max(r)/255;k=[round(100*(1-v/255/m)) for v in r]+[round(100*(1-m))]
-    return c.upper(),' '.join(map(str,r)),' '.join(map(str,k))
-W=[(BD,'Arang','Kain badan, lengan dan poket'),(BH,'Hitam','Kain bahu, kolar dan<br>bahagian atas belakang'),(GD,'Emas','Garis bahu, garis belakang, simbol S<br>dan garis tepi Automobile'),(WH,'Putih Lembut','Nama, tulisan Salam Automobile,<br>simbol A dan tagline'),(BT,'Kelabu Gelap','Butang')]
-rows=''
-for c,n,u in W:
-    x,r,k=kod(c);print(n,x,'RGB',r,'CMYK',k)
-    rows+=f'<tr><td><b style="background:{c}"></b><td><h2>{n}</h2><span>{u}</span><td><em>HEX</em>{x}<br><em>RGB</em>{r}<br><em>CMYK</em>{k}'
-def baju(n):
-    o=io.BytesIO();a=Image.open(f'out/{n}.png').resize((1000,1250),3);a.save(o,'PNG');return 'data:image/png;base64,'+b64(o.getvalue())
-im2=''.join(f'<img src="{baju(n)}" style="inset:auto;left:21mm;top:{y}mm;width:72mm;height:90mm">' for n,y in(('kemeja_f_gelap',19),('kemeja_b_gelap',108)))
-h+=f'<section class="t">{im2}<h1 style="left:12mm;top:9.5mm">Kod Warna Kemeja</h1><table>{rows}</table><p style="left:118mm;top:190mm;font-size:8.5pt">CMYK ialah anggaran. Padankan benang dan kain dengan kad warna kedai.</p></section>'
+h=f'<!doctype html><meta charset=utf-8><title>Logo Dan Nama Kemeja Salam Automobile</title><style>{css}</style>'
+foot1=[('p',235,190,'Skala Sebenar: 5 cm')]
+h+=pg(BD,l+n+bar(235,187),[('h1',12,9.5,'Kemeja: Bahagian Depan'),('p',12,17.5,'Kiri Dan Kanan Dilihat Dari Depan Baju'),('p',lx,140,'Logo, Sebelah Kiri<br>Lebar 10 cm'),('p',nx,140,'Nama, Sebelah Kanan, Atas Poket<br>Lebar 10 cm')]+foot1)
+h+=pg(BH,b+bar(235,187),[('h1',12,9.5,'Kemeja: Bahagian Belakang'),('p',8.5,62+bh+9,'Tengah Belakang, 2.5 cm Atas Garis Emas<br>Lebar 28 cm')]+foot1)
 open('pdf/kedai.html','w').write(h);print('tinggi mm: logo',round(lh,1),'nama',round(nh,1),'belakang',round(bh,1))

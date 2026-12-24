@@ -3,7 +3,7 @@ import base64, io
 from PIL import Image, ImageFilter
 from multiprocessing import Pool
 BG=(216,219,222);MM=400/25.4;PW,PH=round(297*MM),round(210*MM)
-P=[('Polo Kain Jersey','polo_f','polo_b'),('Polo Cotton','cotton_f_gelap','cotton_b_gelap'),('Kemeja Lengan Pendek','kemeja_f_gelap','kemeja_b_gelap')]
+P=[('Kemeja Lengan Pendek','kemeja_f_gelap','kemeja_b_gelap'),('Polo Kain Jersey','polo_f','polo_b'),('Polo Cotton','cotton_f_gelap','cotton_b_gelap')]
 def b64(b): return base64.b64encode(b).decode()
 def page(t):
     _,f,b=t;pg=Image.new('RGB',(PW,PH),BG);w,h=round(138*MM),round(172.5*MM)
