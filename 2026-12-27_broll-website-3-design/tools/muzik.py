@@ -4,7 +4,7 @@ import sys, json, os, numpy as np, soundfile as sf, librosa, subprocess, tempfil
 from scipy.signal import butter, sosfiltfilt
 key, src, sfx, out = sys.argv[1:5]; forced = float(sys.argv[5]) if len(sys.argv) > 5 else None
 M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'masa.json')))[key]; SR = 48000; bt = M['beat']; DROP = M['drop']; DUR = M['dur']
-END0 = {'a': 44, 'b': 53, 'c': 50}[key]; CUT = {'a': [4, 8, 12, 16, 19, 27, 37, 44], 'b': [4, 8, 16, 25, 28, 37, 49, 53], 'c': [8, 14, 20, 30, 44, 50]}[key]; CLICK = {'a': 40.1, 'b': 51.9, 'c': None}[key]
+END0 = {'a': 44, 'b': 53, 'c': 50, 'd': 46}[key]; CUT = {'a': [4, 8, 12, 16, 19, 27, 37, 44], 'b': [4, 8, 16, 25, 28, 37, 49, 53], 'c': [8, 14, 20, 30, 44, 50], 'd': [2.4, 5.4, 11.4, 17.6, 25.4, 31.1, 36, 46]}[key]; CLICK = {'a': 40.1, 'b': 51.9, 'c': None, 'd': 54}[key]
 ld = lambda p: librosa.load(p, sr=SR, mono=False)[0]
 y = ld(src); y = y if y.ndim == 2 else np.stack([y, y])
 def low(x, f=150): return sosfiltfilt(butter(4, f, 'low', fs=SR, output='sos'), x)
@@ -41,6 +41,7 @@ fx = {f: ld(f'{sfx}/{f}.mp3') for f in ['impact-bass-1', 'impact-bass-2', 'riser
 r = fx['riser']; L = int(DROP * .9 * SR); put(r[:, -L:] * np.linspace(0, 1, L) ** 1.4, DROP - L / SR, .30); put(fx['impact-bass-1'], DROP, .26)
 for c in CUT[:-1]: put(fx['whoosh'], DROP + c * bt - .3, .28)
 t1 = DROP + END0 * bt; L = int(3 * bt * SR); put(r[:, -L:] * np.linspace(0, 1, L) ** 1.4, t1 - L / SR, .24); put(fx['impact-bass-2'], t1, .26); put(fx['sparkle'], t1 + .35, .22)
+for c in ([3.95, 8.5, 16.6, 30, 34.1] if key == 'd' else []): put(fx['click-soft'], DROP + c * bt, .38)
 if CLICK: put(fx['click-soft'], DROP + CLICK * bt, .5)
 L = int(.35 * SR); mix = mix[:, :N]; mix[:, -L:] *= np.linspace(1, 0, L) ** 1.5; mix = np.tanh(mix * 1.25) / np.tanh(1.25) * .9
 t = tempfile.mktemp('.wav'); sf.write(t, mix.T, SR); I = lambda f: float(subprocess.run(['ffmpeg', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split()[0])

@@ -14,7 +14,7 @@ export const cv = (w, h, f) => { const c = document.createElement('canvas'); c.w
 export const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r) };
 export const FONT = (px, w = 900) => `${w} expanded ${px}px Archivo`;
 
-export async function kit({ canvas, W, H }) {
+export async function kit({ canvas, W, H, mb = 0 }) {
   await Promise.all([400, 600, 700, 800, 900].map(w => document.fonts.load(`${w} expanded 40px Archivo`, 'Ag'))); await document.fonts.ready;
   const [glyphs, logo] = await Promise.all(['assets/glyphs.json', 'assets/logo.json'].map(u => fetch(u).then(r => r.json())));
   const V = H > W, R = new T.WebGLRenderer({ canvas, antialias: false, alpha: false, preserveDrawingBuffer: true });
@@ -103,16 +103,31 @@ export async function kit({ canvas, W, H }) {
   };
   /* ---- pasca-proses: bloom, kabur arah, zum, aberasi, kilat, vinyet, bintik ---- */
   const hf = { type: T.HalfFloatType, depthBuffer: false }, A = new T.WebGLRenderTarget(W, H, { type: T.HalfFloatType, samples: 4 }), q = (d) => new T.WebGLRenderTarget(Math.round(W / d), Math.round(H / d), hf), b1 = q(4), b2 = q(4), c1 = q(14), c2 = q(14);
+  if (mb) { A.depthTexture = new T.DepthTexture(W, H); A.depthTexture.type = T.UnsignedIntType }
   const os = new T.Scene(), oc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), oq = new T.Mesh(new T.PlaneGeometry(2, 2)); oq.frustumCulled = false; os.add(oq); const vs = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
   const sm = (u, f) => new T.ShaderMaterial({ uniforms: u, vertexShader: vs, fragmentShader: 'varying vec2 v;' + f, depthTest: false, depthWrite: false });
   const br = sm({ t: { value: null }, th: { value: .96 }, px: { value: new T.Vector2(1 / W, 1 / H) } }, 'uniform sampler2D t;uniform float th;uniform vec2 px;void main(){vec3 c=vec3(0.);for(int x=0;x<2;x++)for(int y=0;y<2;y++)c+=min(texture2D(t,v+(vec2(x,y)*2.-1.)*px).rgb,vec3(8.));c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(th,th+.5,l),1.);}');
   const bl = sm({ t: { value: null }, d: { value: new T.Vector2() } }, 'uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,v).rgb*.2;float s=.2;for(int i=1;i<6;i++){float w=exp(-float(i*i)/11.)*.2;c+=(texture2D(t,v+d*float(i)).rgb+texture2D(t,v-d*float(i)).rgb)*w;s+=2.*w;}gl_FragColor=vec4(c/s,1.);}');
   const P = K.P = { bloom: .75, wide: .5, dx: 0, dy: 0, zoom: 0, ab: 0, flash: 0, fc: new T.Color(1, .93, .8), vig: .55, dark: 0, shx: 0, shy: 0 };
-  const fu = { t: { value: A.texture }, b: { value: b1.texture }, c: { value: c1.texture }, k: { value: new T.Vector4() }, m: { value: new T.Vector4() }, f: { value: new T.Vector4() }, n: { value: new T.Vector4() }, sh: { value: new T.Vector2() } };
-  const fin = sm(fu, `uniform sampler2D t,b,c;uniform vec4 k,m,f,n;uniform vec2 sh;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  const fu = { t: { value: A.texture }, b: { value: b1.texture }, c: { value: c1.texture }, k: { value: new T.Vector4() }, m: { value: new T.Vector4() }, f: { value: new T.Vector4() }, n: { value: new T.Vector4() }, sh: { value: new T.Vector2() }, dT: { value: mb ? A.depthTexture : null }, rp: { value: new T.Matrix4() }, df: { value: new T.Vector4(10, 0, .05, 260) } };
+  K.rp = fu.rp.value; K.df = fu.df.value;
+  const fin = sm(fu, (mb ? '\n#define MB\n' : '') + `uniform sampler2D dT;uniform mat4 rp;uniform vec4 df;uniform sampler2D t,b,c;uniform vec4 k,m,f,n;uniform vec2 sh;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   vec3 S(vec2 u){vec2 e=(u-.5)*m.w;return m.w>0.0001?vec3(texture2D(t,u+e).r,texture2D(t,u).g,texture2D(t,u-e).b):texture2D(t,u).rgb;}
-  void main(){vec2 u=v+sh;vec3 o=vec3(0.);float mv=abs(m.x)+abs(m.y)+abs(m.z);if(mv>.0004){float j=h(gl_FragCoord.xy+n.x);for(int i=0;i<14;i++){float q=(float(i)+j)/14.-.5;o+=S((u-.5)*(1.-m.z*(q+.5))+.5+m.xy*q);}o/=14.;}else o=S(u);
-  o+=texture2D(b,u).rgb*k.x+texture2D(c,u).rgb*k.y;vec2 p=v-.5;o*=1.-k.z*smoothstep(.25,.95,length(p)*1.25);o*=1.-k.w;o=mix(o,mix(vec3(1.,.42,.1),f.rgb,smoothstep(.15,.75,f.a)),f.a);
+  void main(){vec2 u=v+sh;vec3 o=vec3(0.);
+#ifdef MB
+  float z=texture2D(dT,u).r;for(int i=0;i<4;i++){float a=float(i)*1.5708+.8;z=min(z,texture2D(dT,u+vec2(cos(a),sin(a))*vec2(.008,.0045)).r);}
+  vec4 q0=rp*vec4(u*2.-1.,z*2.-1.,1.);vec2 ve=clamp(u-(q0.xy/q0.w*.5+.5),-.11,.11);float ds=df.z*df.w/(df.w-texture2D(dT,u).r*(df.w-df.z)),co=min(abs(1./df.x-1./ds)*df.y,.013);float j=fract(52.9829249*fract(dot(gl_FragCoord.xy+5.588*mod(n.x,8.),vec2(.06711056,.00583715))));vec2 asp=vec2(1.,float(textureSize(t,0).x)/float(textureSize(t,0).y));
+  float ws=0.;for(int i=0;i<24;i++){float q=(float(i)+j)/24.-.5,a=(float(i)+j)*2.39996,rr=sqrt((float(i)+j)/24.);float wt=1.-1.5*abs(q);ws+=wt;o+=wt*min(S((u-.5)*(1.-m.z*(q+.5))+.5+(m.xy+ve)*q+vec2(cos(a),sin(a))*rr*co*asp),vec3(3.));}o/=ws;
+#else
+  float mv=abs(m.x)+abs(m.y)+abs(m.z);if(mv>.0004){float j=h(gl_FragCoord.xy+n.x);for(int i=0;i<14;i++){float q=(float(i)+j)/14.-.5;o+=S((u-.5)*(1.-m.z*(q+.5))+.5+m.xy*q);}o/=14.;}else o=S(u);
+#endif
+  o+=texture2D(b,u).rgb*k.x+texture2D(c,u).rgb*k.y;vec2 p=v-.5;o*=1.-k.z*smoothstep(.25,.95,length(p)*1.25);o*=1.-k.w;
+#ifdef MB
+  o+=f.rgb*f.a*f.a*1.3;
+#else
+  o=mix(o,mix(vec3(1.,.42,.1),f.rgb,smoothstep(.15,.75,f.a)),f.a);
+#endif
+
   o=mix(o,1.-exp(-(o-.92)*9.)*.08,step(.92,o));o=mix(o*12.92,1.055*pow(max(o,0.),vec3(1./2.4))-.055,step(.0031308,o));o+=(h(gl_FragCoord.xy*.7+n.x*17.)-.5)*.022;gl_FragColor=vec4(o,1.);}`);
   const pass = (m, rt) => { oq.material = m; R.setRenderTarget(rt); R.render(os, oc) };
   K.draw = (t) => {
