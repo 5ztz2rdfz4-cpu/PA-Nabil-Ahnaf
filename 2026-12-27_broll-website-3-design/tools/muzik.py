@@ -34,7 +34,7 @@ def buka(z):  # intro: bunyi terpendam yang terbuka perlahan sampai drop
     lp = np.stack([low(c, 260) for c in z]); md = np.stack([low(c, 1400) for c in z]); u = np.linspace(0, 1, z.shape[1]); return lp * .75 * (1 - u) + md * np.minimum(u * 1.6, 1) * (1 - u ** 3) * .8 + z * u ** 3 * .75
 # [mula, akhir] dalam beat video selepas drop <- beat lagu. Lihat jadual 'bass/beat' untuk memilih.
 SEG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'masa.json')))[key].get('lagu') or [[0, 48, d]]; INTRO = M.get('intro', max(0, d - need))
-put(buka(cut(INTRO, INTRO + need)), -FD / SR)
+z = cut(INTRO, INTRO + need); put(buka(z) if M.get('tapis', 1) else z, -FD / SR)
 for a, b_, k in SEG: put(cut(k, k + b_ - a), DROP + a * bt - FD / SR); print('  ', a, '->', b_, 'dari beat', k)
 mix = mix[:, :N]; mix /= np.sqrt((mix ** 2).mean()) / .16
 fx = {f: ld(f'{sfx}/{f}.mp3') for f in ['impact-bass-1', 'impact-bass-2', 'riser', 'whoosh', 'whoosh-cinematic', 'sparkle', 'click-soft']}; fx = {k: (v if v.ndim == 2 else np.stack([v, v])) / abs(v).max() for k, v in fx.items()}
