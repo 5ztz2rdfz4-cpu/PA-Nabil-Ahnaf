@@ -30,17 +30,18 @@ def put(seg, t, g=1):
 def cut(k0, k1):
     a = max(0, at(k0) - FD); z = y[:, a:at(k1) + FD].copy(); r = np.linspace(0, 1, 2 * FD); z[:, :2 * FD] *= r; z[:, -2 * FD:] *= r[::-1]; return z
 need = int(round(DROP / bt))
-if d >= need: put(cut(d - need, d), -FD / SR)
-else:  # intro tiruan: badan lagu ditapis, terbuka perlahan
-    z = cut(d, d + need); lp = np.stack([low(c, 350) for c in z]); w = np.linspace(0, .5, z.shape[1]) ** 1.5; put(lp * (.8 - w) + z * w, -FD / SR)
-body = n - d; want = int(np.ceil((DUR - DROP) / bt)); pos = 0
-while pos < want:
-    L = min(want - pos, (body // 4) * 4 if want - pos > body else want - pos); st = d if pos == 0 or body - 16 < 16 else d + 16 if body - 16 >= want - pos else d; L = min(L, n - st); put(cut(st, st + L), DROP + pos * bt - FD / SR); print('  sambung', pos, '->', pos + L, 'dari beat', st); pos += L
+def buka(z):  # intro: bunyi terpendam yang terbuka perlahan sampai drop
+    lp = np.stack([low(c, 260) for c in z]); md = np.stack([low(c, 1400) for c in z]); u = np.linspace(0, 1, z.shape[1]); return lp * .75 * (1 - u) + md * np.minimum(u * 1.6, 1) * (1 - u ** 3) * .8 + z * u ** 3 * .75
+# [mula, akhir] dalam beat video selepas drop <- beat lagu. Lihat jadual 'bass/beat' untuk memilih.
+SEG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'masa.json')))[key].get('lagu') or [[0, 48, d]]; INTRO = M.get('intro', max(0, d - need))
+put(buka(cut(INTRO, INTRO + need)), -FD / SR)
+for a, b_, k in SEG: put(cut(k, k + b_ - a), DROP + a * bt - FD / SR); print('  ', a, '->', b_, 'dari beat', k)
 mix = mix[:, :N]; mix /= np.sqrt((mix ** 2).mean()) / .16
 fx = {f: ld(f'{sfx}/{f}.mp3') for f in ['impact-bass-1', 'impact-bass-2', 'riser', 'whoosh', 'whoosh-cinematic', 'sparkle', 'click-soft']}; fx = {k: (v if v.ndim == 2 else np.stack([v, v])) / abs(v).max() for k, v in fx.items()}
-r = fx['riser']; L = int(DROP * .9 * SR); put(r[:, -L:] * np.linspace(0, 1, L) ** 1.4, DROP - L / SR, .30); put(fx['impact-bass-1'], DROP, .5)
+r = fx['riser']; L = int(DROP * .9 * SR); put(r[:, -L:] * np.linspace(0, 1, L) ** 1.4, DROP - L / SR, .30); put(fx['impact-bass-1'], DROP, .26)
 for c in CUT[:-1]: put(fx['whoosh'], DROP + c * bt - .3, .28)
-t1 = DROP + END0 * bt; L = int(3 * bt * SR); put(r[:, -L:] * np.linspace(0, 1, L) ** 1.4, t1 - L / SR, .24); put(fx['impact-bass-2'], t1, .5); put(fx['sparkle'], t1 + .35, .22)
+t1 = DROP + END0 * bt; L = int(3 * bt * SR); put(r[:, -L:] * np.linspace(0, 1, L) ** 1.4, t1 - L / SR, .24); put(fx['impact-bass-2'], t1, .26); put(fx['sparkle'], t1 + .35, .22)
 if CLICK: put(fx['click-soft'], DROP + CLICK * bt, .5)
 L = int(.35 * SR); mix = mix[:, :N]; mix[:, -L:] *= np.linspace(1, 0, L) ** 1.5; mix = np.tanh(mix * 1.25) / np.tanh(1.25) * .9
-t = tempfile.mktemp('.wav'); sf.write(t, mix.T, SR); subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', t, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', out]); print('siap', out)
+t = tempfile.mktemp('.wav'); sf.write(t, mix.T, SR); I = lambda f: float(subprocess.run(['ffmpeg', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split()[0])
+g = -13.5 - I(t); subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', t, '-af', f'volume={g}dB,alimiter=limit=0.86:attack=2:release=60:level=0', '-ar', '48000', out]); print('siap', out, round(I(out), 1), 'LUFS')
