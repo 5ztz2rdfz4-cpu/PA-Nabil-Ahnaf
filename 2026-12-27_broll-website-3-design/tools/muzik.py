@@ -37,6 +37,11 @@ SEG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'm
 z = cut(INTRO, INTRO + need); put(buka(z) if M.get('tapis', 1) else z, -FD / SR)
 for a, b_, k in SEG: put(cut(k, k + b_ - a), DROP + a * bt - FD / SR); print('  ', a, '->', b_, 'dari beat', k)
 mix = mix[:, :N]; mix /= np.sqrt((mix ** 2).mean()) / .16
+if key == 'd':  # kick + sub 808 setiap beat dan pam (sidechain), rasa lagu b-roll delivery Saga
+    mix = sosfiltfilt(butter(2, 48, 'high', fs=SR, output='sos'), mix); n = int(bt * SR); u = np.arange(n) / SR
+    f = 43.65 + 95 * np.exp(-u / .022); k = np.sin(2 * np.pi * np.cumsum(f) / SR); env = np.minimum(u / .002, 1) * np.where(u < .20, 1, np.exp(-(u - .20) / .07)); k = np.tanh(k * env * 1.7) * .36; k[-400:] *= np.linspace(1, 0, 400); duck = 1 - .42 * np.exp(-u / .09)
+    for i in list(range(0, 45)) + list(range(46, 60)):
+        q = int((DROP + i * bt) * SR); m = min(n, N - q); mix[:, q:q + m] = mix[:, q:q + m] * duck[:m] + k[:m]
 fx = {f: ld(f'{sfx}/{f}.mp3') for f in ['impact-bass-1', 'impact-bass-2', 'riser', 'whoosh', 'whoosh-cinematic', 'sparkle', 'click-soft']}; fx = {k: (v if v.ndim == 2 else np.stack([v, v])) / abs(v).max() for k, v in fx.items()}
 r = fx['riser']; L = int(DROP * .9 * SR); put(r[:, -L:] * np.linspace(0, 1, L) ** 1.4, DROP - L / SR, .30); put(fx['impact-bass-1'], DROP, .26)
 for c in CUT[:-1]: put(fx['whoosh'], DROP + c * bt - .3, .28)
