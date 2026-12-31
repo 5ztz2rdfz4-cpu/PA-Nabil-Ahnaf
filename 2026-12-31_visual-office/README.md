@@ -4,5 +4,7 @@ Pejabat 3D ikut carta organisasi. Buka `index.html` melalui pelayan web (bukan k
 - `build.js` : bangunan dan perabot
 - `people.js` : badan watak, gerak, cari jalan
 - `main.js` : kamera, jam, label, butang
+- `baju-belakang.svg` : seni belakang baju sublimation BS24600. Kemeja ikut FINAL-1-Design-Kemeja (24 Dis)
 - `logo.svg` : logo rasmi. `three.min.js` : three.js r158 (lesen MIT)
 Ayat dan kerja watak ialah contoh, belum bersambung dengan data sebenar.
+Jam ikut waktu sebenar Malaysia (UTC+8). Jadual ada dalam `DAY`, dan shif malam dalam `NIGHT` (`data.js`).

@@ -1,6 +1,6 @@
 // Pandangan, cahaya, jam office, label dan butang.
 const $=q=>document.querySelector(q),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function start(logo){
+function start(logo,back){paintUniform(logo,back);document.fonts&&document.fonts.load('700 46px Montserrat').then(()=>paintUniform(logo,back)).catch(()=>0);
 const R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,1,4,220);
 scene.background=new THREE.Color('#16181c');let dpr=Math.min(devicePixelRatio||1,2);
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
@@ -14,7 +14,8 @@ sg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));sg.setAttribu
 // logo rasmi pada dinding
 const lc=document.createElement('canvas');lc.width=1024;lc.height=690;lc.getContext('2d').drawImage(logo,0,0,1024,690);const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;lt.anisotropy=8;const lm=new THREE.MeshBasicMaterial({map:lt,transparent:true});
 const sign=(x,y,z,h,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(h*1024/690,h),lm);m.position.set(x,y,z);m.rotation.y=ry;scene.add(m)};
-sign(18.5,1.98,20.6,1.62,0);{const b=new Builder();b.box('#1d1f25',.12,.95,13.9,.05,1.7,2.5,.02);const m=new THREE.Mesh(b.geo(),MAT);scene.add(m);sign(.16,1.8,13.9,1.45,H)}
+sign(18.5,1.98,20.6,1.62,0);sign(3.5,1.47,.35,1.4,0);sign(36.9,2.25,.27,1.45,0);{const b=new Builder();b.box('#1d1f25',.12,.95,13.9,.05,1.7,2.5,.02);const m=new THREE.Mesh(b.geo(),MAT);scene.add(m);sign(.16,1.8,13.9,1.45,H)}
+DUMS.forEach(([x,z,r,f,m])=>{const s=new THREE.Mesh(shellG(m),UMAT[f]);s.position.set(x,.72,z);s.rotation.y=r;scene.add(s)});
 // kereta showroom
 const show=new THREE.Mesh(SHOW.geo(),MAT);show.position.set(22.5,.12,24.6);scene.add(show);
 // pintu kaca
@@ -23,7 +24,15 @@ const dm=new THREE.MeshLambertMaterial({color:'#bfe0ea',transparent:true,opacity
 const soft=(a,b)=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,2,32,32,31);q.addColorStop(0,a);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)};
 const bg=new THREE.PlaneGeometry(1,1);bg.rotateX(-H);const bm=new THREE.MeshBasicMaterial({map:soft('#000000a0','#00000000'),transparent:true,depthWrite:false});agents.forEach(a=>{a.sh=new THREE.Mesh(bg,bm);a.sh.scale.setScalar(a.cat?.6:.95);a.sh.renderOrder=1;scene.add(a.sh)});
 const ring=new THREE.Mesh(new THREE.RingGeometry(.42,.54,36).rotateX(-H),new THREE.MeshBasicMaterial({color:'#e2aa45',depthTest:false,transparent:true}));ring.renderOrder=2;ring.visible=false;scene.add(ring);
-const pt=soft('#ffffffff','#ffffff00');for(let i=0;i<70;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:pt,transparent:true,depthWrite:false,color:'#eef0f4'}));m.visible=false;m.renderOrder=2;scene.add(m);PUFF.push({life:0,m})}
+// cahaya belakang logo bilik Boss, lukisan dinding, dan lampu kamera studio
+{const m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.3),new THREE.MeshBasicMaterial({map:soft('#e2aa4570','#e2aa4500'),transparent:true,depthWrite:false}));m.position.set(3.5,1.4,.325);scene.add(m)}
+{const c=document.createElement('canvas');c.width=1024;c.height=192;const g=c.getContext('2d');g.fillStyle='#101115';g.fillRect(0,0,1024,192);g.fillStyle='#e2aa45';const R2=(x,y,w,h,r=0)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fill()},O=(x,y,r,c2='#e2aa45')=>{g.fillStyle=c2;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#e2aa45'};
+  R2(38,92,180,38,14);g.beginPath();g.moveTo(74,94);g.lineTo(98,62);g.lineTo(158,62);g.lineTo(186,94);g.fill();[80,176].forEach(x=>{O(x,130,20,'#101115');O(x,130,14)});
+  R2(288,56,192,74,12);g.fillStyle='#101115';for(let k=0;k<5;k++)g.fillRect(300+k*35,68,27,24);g.fillStyle='#e2aa45';[326,442].forEach(x=>{O(x,130,19,'#101115');O(x,130,13)});
+  g.save();g.translate(640,98);g.rotate(-.22);R2(-88,-11,176,22,11);g.beginPath();g.moveTo(-16,4);g.lineTo(18,4);g.lineTo(-22,58);g.lineTo(-40,58);g.fill();g.beginPath();g.moveTo(-10,-6);g.lineTo(16,-6);g.lineTo(-14,-42);g.lineTo(-28,-42);g.fill();g.beginPath();g.moveTo(-84,-4);g.lineTo(-58,-4);g.lineTo(-80,-38);g.lineTo(-96,-38);g.fill();g.restore();
+  [[790,70],[826,104],[856,54],[890,128],[928,82],[964,60]].forEach(([x,h],k)=>{R2(x,152-h,28,h,k===3?14:2)});R2(780,152,220,5);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const mt=new THREE.MeshBasicMaterial({map:t}),fb=new Builder();for(let k=0;k<4;k++){const z=7.6-k*1.55,q=new THREE.PlaneGeometry(1.2,.9),u=q.attributes.uv;for(let i=0;i<4;i++)u.setX(i,(k+u.getX(i))/4);const m=new THREE.Mesh(q,mt);m.position.set(.175,1.9,z);m.rotation.y=H;scene.add(m);fb.box(GOLD,.13,1.41,z,.06,.98,1.28,.01)}scene.add(new THREE.Mesh(fb.geo(),MAT))}
+const pt=soft('#ffffffff','#ffffff00');const flash=new THREE.Sprite(new THREE.SpriteMaterial({map:pt,transparent:true,depthWrite:false,opacity:0}));flash.position.set(36.9,1.5,6.3);flash.scale.setScalar(3.2);flash.renderOrder=4;scene.add(flash);for(let i=0;i<70;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:pt,transparent:true,depthWrite:false,color:'#eef0f4'}));m.visible=false;m.renderOrder=2;scene.add(m);PUFF.push({life:0,m})}
 const ball=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),new THREE.MeshBasicMaterial({color:'#ffffff'}));scene.add(ball);scene.add(world);
 
 // ---- kamera
@@ -49,39 +58,51 @@ function tap(x,y){let b=null,d=34;agents.forEach(a=>{if(a.st==='gone')return;con
 
 // ---- panel
 const card=$('#card');
-function select(a){sel=a;follow=true;goal.on=false;yawTo=.72;$('#team').hidden=$('#act').hidden=true;card.hidden=false;card.querySelector('h2').textContent=a.p.name;card.querySelector('.d').textContent=a.p.role+' · '+a.p.dept;card.querySelector('.row').style.display=a.cat?'none':'';$('#doWork').style.display=a.p.desk?'':'none';info()}
+function select(a){sel=a;follow=true;goal.on=false;yawTo=.72;$('#team').hidden=$('#act').hidden=$('#dress').hidden=true;card.hidden=false;card.querySelector('h2').textContent=a.p.name;card.querySelector('.d').textContent=a.p.role+' · '+a.p.dept;card.querySelector('.row').style.display=a.cat?'none':'';$('#doWork').style.display=a.p.desk?'':'none';info()}
 function close(){sel=null;follow=false;card.hidden=true}
 function info(){if(sel){const t=sel.st==='gone'?'Dah Balik Rumah':(sel.st==='walk'?'Tengah Jalan: ':'')+sel.now.replace(/^Di Meja: /,sel.st==='walk'?'Ke Meja Kerja':'Di Meja: ').replace(/Ke Meja Kerja.*/,'Ke Meja Kerja');const p=card.querySelector('p');if(p.textContent!==t)p.textContent=t}if(!$('#team').hidden)document.querySelectorAll('#list button').forEach(b=>{const a=agents[b.dataset.i];b.lastChild.textContent=a.st==='gone'?'Dah Balik':where(a)})}
 const where=a=>{const r=roomAt(a.x,a.z);return a.st==='walk'?'Berjalan':r<0?'Koridor':ROOMS[r].n};
 const order=o=>()=>{if(!sel||sel.cat)return;lepas(sel);sel.order=o;interrupt(sel)};
 const lepas=a=>{if(group){group.who.delete(a.p.id);if(!group.who.size)stopAct()}};
 $('#doWork').onclick=order('kerja');$('#doRest').onclick=order('rehat');
-$('#list').innerHTML=CHART.map(([t,ds])=>`<h3>${esc(t)}</h3>`+ds.map(d=>(d!==t?`<h4>${esc(d)}</h4>`:'')+agents.map((a,i)=>a.p.dept===d?`<button data-i="${i}"><i style="background:${a.p.trim}"></i><b>${esc(a.p.name)}</b><span></span></button>`:'').join('')).join('')).join('')+'<p>Salam AI Academy masih dalam perancangan, jadi biliknya belum buka.</p><p>Draf: ayat dan kerja watak ialah contoh, belum bersambung dengan data sebenar.</p>';
+$('#list').innerHTML=CHART.map(([t,ds])=>`<h3>${esc(t)}</h3>`+ds.map(d=>(d!==t?`<h4>${esc(d)}</h4>`:'')+agents.map((a,i)=>a.p.dept===d?`<button data-i="${i}"><i style="background:${a.p.trim}"></i><b>${esc(a.p.name)}</b><span></span></button>`:'').join('')).join('')).join('')+'<p>Draf: ayat dan kerja watak ialah contoh, belum bersambung dengan data sebenar.</p>';
 $('#list').onclick=e=>{const b=e.target.closest('button');if(b){select(agents[b.dataset.i]);}};
 document.querySelectorAll('.x').forEach(b=>b.onclick=()=>b.dataset.x==='card'?close():$('#'+b.dataset.x).hidden=true);
-$('#teamBtn').onclick=()=>{card.hidden=true;$('#act').hidden=true;$('#team').hidden=!$('#team').hidden;info()};
+$('#teamBtn').onclick=()=>{card.hidden=true;$('#act').hidden=$('#dress').hidden=true;$('#team').hidden=!$('#team').hidden;info()};
 $('#zin').onclick=()=>{goal.on=true;Object.assign(goal,{x:tg.x,z:tg.z,y:yaw,d:Math.max(near0,dist*.68)})};$('#zout').onclick=()=>{goal.on=true;Object.assign(goal,{x:tg.x,z:tg.z,y:yaw,d:Math.min(fit*1.15,dist/.68)})};
 $('#rot').onclick=()=>{goal.on=true;Object.assign(goal,{x:tg.x,z:tg.z,d:dist,y:yaw>.78?.35:1.22})};$('#home').onclick=()=>{close();goHome()};
 let run=!matchMedia('(prefers-reduced-motion:reduce)').matches;const pb=()=>{$('#play path').setAttribute('d',run?'M8 5v14M16 5v14':'M8 5l11 7-11 7z')};pb();$('#play').onclick=()=>{run=!run;pb()};
 
 // ---- aktiviti sama-sama
 let act=ACTS[0],who=new Set();const staff=PEOPLE;
-const setWho=f=>{who=new Set(staff.filter(f).map(p=>p.id));drawAct()};
+const elig=p=>!act.only||act.only(p),setWho=f=>{who=new Set(staff.filter(p=>elig(p)&&f(p)).map(p=>p.id));drawAct()};
 $('#acts').innerHTML=ACTS.map((a,i)=>`<button data-i="${i}">${esc(a.n)}</button>`).join('');
 const PRE=[['Semua',()=>1],['Marketing',p=>TEAM_M.includes(p.dept)],['Database',p=>TEAM_D.includes(p.dept)],['Lelaki',p=>p.g==='m'],['Perempuan',p=>p.g==='f'],['Kosongkan',()=>0]];
 $('#pre').innerHTML=PRE.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('');
 $('#whoList').innerHTML=staff.map(p=>`<button data-id="${p.id}"><i style="background:${p.trim}"></i>${esc(p.name)}</button>`).join('');
-function drawAct(){document.querySelectorAll('#acts button').forEach((b,i)=>{b.classList.toggle('on',ACTS[i]===act);b.setAttribute('aria-pressed',ACTS[i]===act)});document.querySelectorAll('#whoList button').forEach(b=>{const o=who.has(b.dataset.id);b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});$('#go').textContent=who.size?`Jom, ${who.size} Orang`:'Pilih Siapa Ikut';$('#go').disabled=!who.size}
+function drawAct(){document.querySelectorAll('#acts button').forEach((b,i)=>{b.classList.toggle('on',ACTS[i]===act);b.setAttribute('aria-pressed',ACTS[i]===act)});document.querySelectorAll('#whoList button').forEach(b=>{const o=who.has(b.dataset.id);b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.hidden=!elig(staff.find(p=>p.id===b.dataset.id))});$('#note').hidden=!act.note;$('#note').textContent=act.note||'';$('#wearBox').hidden=act.id!=='gambar';document.querySelectorAll('#wear button').forEach((b,i)=>{const o=WEAR[i][0]===baju;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});$('#go').textContent=who.size?`Jom, ${who.size} Orang`:'Pilih Siapa Ikut';$('#go').disabled=!who.size}
+const WEAR=[['campur','Campur'],['vest','Vest'],['kot','Kot'],['biasa','Tak Tukar']];$('#wear').innerHTML=WEAR.map((q,i)=>`<button data-i="${i}">${q[1]}</button>`).join('');$('#wear').onclick=e=>{const b=e.target.closest('button');if(b){baju=WEAR[b.dataset.i][0];drawAct()}};
 $('#acts').onclick=e=>{const b=e.target.closest('button');if(b){act=ACTS[b.dataset.i];setWho(act.who)}};
 $('#pre').onclick=e=>{const b=e.target.closest('button');if(b)setWho(PRE[b.dataset.i][1])};
 $('#whoList').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.id;who.has(i)?who.delete(i):who.add(i);drawAct()}};setWho(act.who);
-$('#actBtn').onclick=()=>{card.hidden=true;$('#team').hidden=true;$('#act').hidden=!$('#act').hidden};
+// ---- baju seragam
+const DRESS=[['','Baju Biasa','Ikut Gaya Masing-Masing'],['kemeja','Kemeja Salam','Kelabu Arang, Bahu Hitam Dan Garis Emas'],['sublim','Sublimation Salam','Hitam, Panel Emas Dan TikTok Di Belakang']];
+$('#dressList').innerHTML=DRESS.map((q,i)=>`<button data-i="${i}"><b>${q[1]}</b><span>${q[2]}</span></button>`).join('');
+const setDress=v=>{UNI.v=v;document.querySelectorAll('#dressList button').forEach((b,i)=>{const o=DRESS[i][0]===v;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});try{localStorage.setItem('salam-baju',v)}catch(e){}};
+{let v='';try{v=localStorage.getItem('salam-baju')||''}catch(e){}setDress(DRESS.some(q=>q[0]===v)?v:'')}
+$('#dressList').onclick=e=>{const b=e.target.closest('button');if(b){setDress(DRESS[b.dataset.i][0]);$('#dress').hidden=true}};
+$('#dressBtn').onclick=()=>{card.hidden=$('#team').hidden=$('#act').hidden=true;$('#dress').hidden=!$('#dress').hidden};
+$('#actBtn').onclick=()=>{card.hidden=true;$('#team').hidden=$('#dress').hidden=true;$('#act').hidden=!$('#act').hidden};
 function stopAct(){if(!group)return;endGroup();$('#together').hidden=true}
-$('#stop').onclick=()=>{stopAct();if(clock>=1080||clock<540)clock=1040};
-$('#go').onclick=()=>{if(clock>=1070){clock=1040;setMode('rehat')}startGroup(act,[...who]);close();$('#act').hidden=true;$('#together').hidden=false;const c=act.cam;Object.assign(goal,{on:true,x:c[0],z:c[1],y:.6,d:c[2]*(VW<600?1.45:1)});if(!run){run=true;pb()}tick(0)};
+$('#stop').onclick=stopAct;
+$('#go').onclick=()=>{if(act.id==='gambar')agents.forEach(a=>who.has(a.p.id)&&a.b.wear(UNI.v));startGroup(act,[...who]);close();$('#act').hidden=true;$('#together').hidden=false;const c=act.cam;Object.assign(goal,{on:true,x:c[0],z:c[1],y:c[3]||.6,d:c[2]*(VW<600?1.45:1)});if(!run){run=true;pb()}tick()};
 // ---- jam
-let clock=560,ev=0;const mb=MODES.map(([m,n,t])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{stopAct();clock=t;setMode(m);tick(0);if(!run){run=true;pb()}};$('#modes').append(b);return[m,b]});
-function tick(dt){if(group){const n=arrived(),t=group.act.n+' Sama-Sama',u=n<group.who.size?`${n} Daripada ${group.who.size} Dah Sampai`:`Semua ${n} Orang Dah Ada`;if($('#together b').textContent!==t)$('#together b').textContent=t;if($('#together span').textContent!==u)$('#together span').textContent=u;return}clock+=dt/.9;let k=0;DAY.forEach((d,i)=>{if(clock>=d[0])k=i});if(DAY[k][1]==='next'){clock=525;k=0}setMode(DAY[k][1]);const c=Math.floor(clock),h=Math.floor(c/60),mi=c%60,t=`${(h+11)%12+1}:${String(mi).padStart(2,'0')} ${h<12?'Pagi':h<19?'Petang':'Malam'}`;const q=$('#clock');if(q.firstChild.textContent!==t)q.firstChild.textContent=t;if(q.lastChild.textContent!==DAY[k][2]){q.lastChild.textContent=DAY[k][2]}if(ev!==mode){ev=mode;mb.forEach(([m,b])=>b.classList.toggle('on',m===mode))}}
+// Waktu sebenar Malaysia (UTC+8, tiada waktu musim panas). Butang bawah menukar aktiviti sahaja, jam kekal sebenar.
+let clock=0,man='',fake=null,txt='';const put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+const mb=MODES.map(([m,n])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{stopAct();man=m==='auto'?'':m;tick();if(!run){run=true;pb()}};$('#modes').append(b);return[m,b]});
+function tick(){if(group){const n=arrived();put($('#together b'),group.act.n+' Sama-Sama');put($('#together span'),n<group.who.size?`${n} Daripada ${group.who.size} Dah Sampai`:`Semua ${n} Orang Dah Ada`)}
+  clock=fake===null?((Date.now()/6e4+480)%1440):fake;let d=DAY[0];for(const q of DAY)if(clock>=q[0])d=q;const m=man||d[1],h=Math.floor(clock/60);setMode(m);put($('#clock b'),`${(h+11)%12+1}:${String(Math.floor(clock%60)).padStart(2,'0')} ${h<12?'Pagi':h<19?'Petang':'Malam'}`);put($('#clock span'),man?MODES.find(q=>q[0]===man)[2]:d[2]);
+  if(txt!==(man||'auto')){txt=man||'auto';mb.forEach(([k,b])=>{b.classList.toggle('on',k===txt);b.setAttribute('aria-pressed',k===txt)})}}
 const cA=new THREE.Color('#ffe9c4'),cB=new THREE.Color('#ff9d5c'),cN=new THREE.Color('#6f86c9'),hA=new THREE.Color('#fff4e0'),hN=new THREE.Color('#7d8fc4');let night=0;
 
 // ---- label
@@ -90,31 +111,33 @@ ROOMS.forEach(r=>{r.e=mk('button','room',r.n);r.w=r.e.offsetWidth;r.h=25;const[x
 agents.forEach(a=>{a.e=mk('div','who off',a.p.name);a.w=a.e.offsetWidth;a.s=mk('div','say off','Hai')});
 document.fonts&&document.fonts.ready.then(()=>{ROOMS.forEach(r=>r.w=r.e.offsetWidth);agents.forEach(a=>a.w=a.e.offsetWidth)});
 let sayT=1,cull=0;const talk=[];
-function chat(dt){sayT-=dt;if(sayT<0){sayT=VW<600?2.1:1.3;const l=agents.filter(a=>!a.say&&a.st==='do'&&a.b.g.visible&&!(a.spot&&/doa|ngaji|wash/.test(a.spot.pose))&&a!==talk[0]);if(l.length){const a=sel&&!sel.say&&l.includes(sel)&&Math.random()<.6?sel:pick(l);let t=pick(a.p.say);if(a.spot){const k=a.spot.kind;if(k==='makan')t=pick(['Sedap Kak','Tambah Nasi','Siapa Belanja Ni']);if(k==='kopi')t=pick(['Kopi O Satu','Kopi Dulu Baru Kerja','Kurang Manis Kak']);if(k==='gambar')t=pick(['Senyum Semua','1, 2, 3','Boss Berdiri Tengah','Sekali Lagi']);if(k==='tonton')t=pick(['Jangan Kalah','Cepat, Cepat','Aku Lawan Pemenang']);if(k==='meetb')t='Setuju Boss';if(/^smoke/.test(k))t=pick((group&&group.act.item&&group.who.has(a.p.id)?group.act.item==='vape':a.p.vape)?['Perisa Mangga','Awan Tebal Ni']:['Sebatang Je','Lepas Ni Sambung Kerja']);if(k==='meet')t=pick(['Setuju','Hook Kena Kuat','Post Pukul Berapa']);if(/ps|arked|karom|pingpong/.test(k))t=pick(['Gol','Turn Aku','Kalah Belanja Teh','Rematch']);if(k==='kereta')t='Cantik Kilat Kereta Ni'}a.s.textContent=t;a.sw=a.s.offsetWidth;a.say=3.4;talk.unshift(a);talk.length=Math.min(talk.length,2)}}
+function chat(dt){sayT-=dt;if(sayT<0){sayT=VW<600?2.1:1.3;const l=agents.filter(a=>!a.say&&a.st==='do'&&a.b.g.visible&&!(a.spot&&/doa|ngaji|wash/.test(a.spot.pose))&&a!==talk[0]);if(l.length){const a=sel&&!sel.say&&l.includes(sel)&&Math.random()<.6?sel:pick(l);let t=pick(a.p.say);if(a.spot){const k=a.spot.kind;if(k==='makan')t=pick(['Sedap Kak','Tambah Nasi','Siapa Belanja Ni']);if(k==='kopi')t=pick(['Kopi O Satu','Kopi Dulu Baru Kerja','Kurang Manis Kak']);if(k==='gambar')t=pick(['Senyum Semua','1, 2, 3','Boss Berdiri Tengah','Sekali Lagi']);if(k==='tonton')t=pick(['Jangan Kalah','Cepat, Cepat','Aku Lawan Pemenang']);if(k==='meetb')t='Setuju Boss';if(k==='rak')t=pick(['Yang Ni Kena Dengan Aku','Saiz Mana Ni','Segak Tak']);if(k==='smoke')t=pick(a.p.vape?['Perisa Mangga','Awan Tebal Ni']:['Sebatang Je','Lepas Ni Sambung Kerja']);if(k==='meet')t=pick(['Setuju','Hook Kena Kuat','Post Pukul Berapa']);if(/ps|arked|karom|pingpong/.test(k))t=pick(['Gol','Turn Aku','Kalah Belanja Teh','Rematch']);if(k==='kereta')t='Cantik Kilat Kereta Ni'}a.s.textContent=t;a.sw=a.s.offsetWidth;a.say=3.4;talk.unshift(a);talk.length=Math.min(talk.length,2)}}
   agents.forEach(a=>{if(a.say&&(a.say-=dt)<=0)a.say=0})}
+const foto=a=>group&&group.act.id==='gambar'&&a.st==='do'&&a.spot&&a.spot.kind==='gambar'; // masa bergambar, nama disorok supaya muka nampak
 function labels(dt){cull-=dt;const re=cull<=0;if(re)cull=.18;const used=[],top=VH>480?80:46,hit=(x,y,w,h)=>{if(x<4||x+w>VW-4||y<top||y+h>VH-74)return true;for(const u of used)if(x<u[0]+u[2]&&x+w>u[0]&&y<u[1]+u[3]&&y+h>u[1])return true;used.push([x,y,w,h]);return false};
   const show=(o,e,x,y,w,h,want,force)=>{if(re){const ok=want&&(force||!hit(x,y,w,h));if(o!==ok)e.classList.toggle('off',!ok);if(ok)e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;return ok}if(o)e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;return o};
   if(sel&&sel.st!=='gone'){const q=P2(sel.x,1.95,sel.z);used.push([q[0]-sel.w/2,q[1]-24,sel.w,24])}
-  agents.forEach(a=>{const q=P2(a.x,a.cat?.75:1.95,a.z);a.q=q;a.so=show(a.so,a.s,q[0]-14,q[1]-(a===sel||a.no?62:38),a.sw||60,32,!!a.say&&a.b.g.visible)});
+  agents.forEach(a=>{const q=P2(a.x,(a.cat?.75:1.95)+(a.fy||0),a.z);a.q=q;a.so=show(a.so,a.s,q[0]-14,q[1]-(a===sel||a.no?62:38),a.sw||60,32,!!a.say&&a.b.g.visible)});
   ROOMS.forEach(r=>{const q=P2(r.c[0],.2,r.r[3]-.45);r.o=show(r.o===undefined?true:r.o,r.e,q[0]-r.w/2,q[1]-12,r.w,r.h,dist>13)});
-  const nm=dist<(VW<600?27:33);agents.forEach(a=>{const s=a===sel;if(re)a.e.classList.toggle('on',s);a.no=show(a.no,a.e,a.q[0]-a.w/2,a.q[1]-24,a.w,22,a.b.g.visible&&(nm||s),s)})}
+  const nm=dist<(VW<600?27:33);agents.forEach(a=>{const s=a===sel;if(re)a.e.classList.toggle('on',s);a.no=show(a.no,a.e,a.q[0]-a.w/2,a.q[1]-24,a.w,22,a.b.g.visible&&((nm&&!foto(a))||s),s)})}
 
 // ---- gelung utama
 let last=performance.now(),slow=0,cnt=0,scrT=0,infT=0;R.shadowMap.needsUpdate=true;
 function frame(ts){requestAnimationFrame(frame);let raw=(ts-last)/1000;last=ts;if(document.hidden)return;const dt=Math.min(.05,Math.max(0,raw)),sd=run?dt:0;
   if(raw<.3){slow+=raw;if(++cnt===90){if(slow/90>.027&&dpr>1){dpr=Math.max(1,dpr*.8);R.setPixelRatio(dpr);R.setSize(VW,VH,false)}slow=cnt=0}}
-  if(sd){step(sd);tick(sd);chat(sd);show.rotation.y+=sd*.25;
+  if(sd){step(sd);chat(sd);show.rotation.y+=sd*.25;
     DOORS.forEach(d=>{const op=agents.some(a=>a.st!=='gone'&&Math.abs(a.x-d.x)<1.3&&Math.abs(a.z-d.z)<1.3)?1:0;d.o+=(op-d.o)*(1-Math.exp(-8*sd));if(d.hz)d.m.position.x=d.x+d.o*d.w*.92;else d.m.position.z=d.z+d.o*d.w*.92});
     PUFF.forEach(p=>{if(p.life<=0){p.m.visible=false;return}p.life-=sd;const u=1-p.life/p.max;p.x+=p.vx*sd;p.y=Math.min(1.95,p.y+p.vy*sd);p.z+=p.vz*sd;p.vx*=.985;p.vz*=.985;p.m.visible=true;p.m.position.set(p.x,p.y,p.z);p.m.scale.setScalar(p.s0+(p.s1-p.s0)*Math.sqrt(u));p.m.material.opacity=p.o*(1-u)});
+    {const u=now%5;flash.material.opacity=u<.35&&SPOTS.gambar.some(s=>s.who&&s.who.st==='do')?.75*(1-u/.35):0}
     ball.visible=pong.on;if(pong.on){const u=pong.u*2%2,v=u<1?u:2-u,q=u%1;ball.position.set(35.4+v*2.4,.82+Math.abs(Math.sin(q*PI*1.5+.6))*.4,16+Math.sin(now*1.7)*.35)}
     if((scrT+=sd)>.2){scrT=0;paintScreens(now);aT.needsUpdate=true}
-    const tn=mode==='balik'&&clock>1092?1:0;night+=(tn-night)*(1-Math.exp(-.8*sd));const e=Math.min(1,Math.max(0,(clock-990)/90))*(1-night);sun.color.copy(cA).lerp(cB,e*.6).lerp(cN,night);sun.intensity=2.3-1.7*night;hemi.color.copy(hA).lerp(hN,night);hemi.intensity=1.9-1.2*night;sm.color.setScalar(1-.65*night)}
-  agents.forEach(a=>{a.sh.visible=a.b.g.visible;a.sh.position.set(a.x,a.z>27.4?-.02:.055,a.z)});
-  if(sel&&sel.b.g.visible){ring.visible=true;ring.position.set(sel.x,.07,sel.z)}else ring.visible=false;
+    const tn=clock>1155||clock<435?(mode==='balik'?1:.5):0;night+=(tn-night)*(1-Math.exp(-.8*sd));const e=Math.min(1,Math.max(0,(clock-1050)/100))*(1-night);sun.color.copy(cA).lerp(cB,e*.6).lerp(cN,night);sun.intensity=2.3-1.7*night;hemi.color.copy(hA).lerp(hN,night);hemi.intensity=1.9-1.2*night;sm.color.setScalar(1-.65*night)}
+  agents.forEach(a=>{a.sh.visible=a.b.g.visible;a.sh.position.set(a.x,(a.fy||0)+.055,a.z)});
+  if(sel&&sel.b.g.visible){ring.visible=true;ring.position.set(sel.x,(sel.fy||0)+.07,sel.z)}else ring.visible=false;
   const k=1-Math.exp(-5*dt);if(follow&&sel&&sel.st!=='gone'){const off=VW<600?2.2:0;const gx=sel.x+Math.sin(yaw)*off,gz=sel.z+Math.cos(yaw)*off;tg.x+=(gx-tg.x)*k;tg.z+=(gz-tg.z)*k;const fd=VW<600?21:17;if(dist>fd+.2&&!goal.on)dist+=(fd-dist)*k;if(yawTo!==null){yaw+=(yawTo-yaw)*k;if(Math.abs(yawTo-yaw)<.01)yawTo=null}}else yawTo=null;
   if(goal.on){tg.x+=(goal.x-tg.x)*k;tg.z+=(goal.z-tg.z)*k;dist+=(goal.d-dist)*k;yaw+=(goal.y-yaw)*k;if(Math.abs(goal.d-dist)<.05&&Math.abs(goal.y-yaw)<.003&&Math.hypot(goal.x-tg.x,goal.z-tg.z)<.03)goal.on=false}
-  placeCam();labels(dt);if((infT+=dt)>.4){infT=0;info()}R.render(scene,cam)}
-step(.016);tick(0);requestAnimationFrame(frame);
-self.OFFICE={select,agents,jump:(m)=>mb.find(q=>q[0]===m)[1].click(),cam:(x,z,d,y)=>{goal.on=false;follow=false;tg.x=x;tg.z=z;dist=d;if(y!==undefined)yaw=y},ff:s=>{for(let i=0;i<s*20;i++){step(.05);tick(.05)}},R};
+  placeCam();labels(dt);if((infT+=dt)>.4){infT=0;tick();info()}R.render(scene,cam)}
+tick();agents.forEach(a=>{if(pulang(a)){leave(a);a.st='gone';a.until=1e9}});if(clock>1155||clock<435)night=mode==='balik'?1:.5;step(.016);requestAnimationFrame(frame);
+self.OFFICE={select,agents,jump:(m)=>mb.find(q=>q[0]===m)[1].click(),cam:(x,z,d,y)=>{goal.on=false;follow=false;tg.x=x;tg.z=z;dist=d;if(y!==undefined)yaw=y},ff:s=>{for(let i=0;i<s*20;i++){step(.05);if(i%8===0)tick()}},at:m=>{fake=m;tick()},R};
 const L=$('#load');L.style.opacity=0;setTimeout(()=>L.remove(),500)}
-{const i=new Image();const fail=e=>{$('#msg').textContent='Telefon Atau Browser Ni Tak Dapat Buka Paparan 3D. Cuba Buka Dalam Safari Atau Chrome Terbaru.';console.error(e)};i.onload=()=>setTimeout(()=>{try{start(i)}catch(e){fail(e)}},30);i.onerror=fail;i.src='logo.svg'}
+{const i=new Image();const fail=e=>{$('#msg').textContent='Telefon Atau Browser Ni Tak Dapat Buka Paparan 3D. Cuba Buka Dalam Safari Atau Chrome Terbaru.';console.error(e)};const j=new Image(),ok=()=>{if(--n)return;setTimeout(()=>{try{start(i,j)}catch(e){fail(e)}},30)};let n=2;i.onload=j.onload=ok;i.onerror=j.onerror=fail;i.src='logo.svg';j.src='baju-belakang.svg'}

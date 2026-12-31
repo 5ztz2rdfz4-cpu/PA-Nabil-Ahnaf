@@ -32,21 +32,22 @@ const CHART=[
 // rect = [x0,z0,x1,z1]
 const ROOMS=[
 {n:'Bilik Boss Nabil',r:[0,0,7,9]},{n:'Bilik Alya',r:[7,0,11,9]},{n:'Bilik Mesyuarat',r:[11,0,18,9]},
-{n:'Marketing',r:[18,0,29,9],p:3},{n:'Live TikTok',r:[29,0,33,9]},{n:'Academy: Akan Datang',r:[33,0,40,9]},
+{n:'Marketing',r:[18,0,29,9],p:3},{n:'Live TikTok',r:[29,0,33,9]},{n:'Studio Bergambar',r:[33,0,40,9]},
 {n:'Database',r:[0,11.5,13,18.5],p:3},{n:'Pantry',r:[15,11.5,21,18.5]},{n:'Ruang Makan',r:[21,11.5,29,18.5]},{n:'Ruang Rehat Dan Game',r:[29,11.5,40,18.5],p:2},
 {n:'Surau Lelaki',r:[0,20.5,6.5,27],p:2},{n:'Surau Perempuan',r:[6.5,20.5,13,27],p:2},{n:'Lobi',r:[13,20.5,25,27],p:2},
 {n:'Tandas',r:[25,20.5,30,27]},{n:'Smoking Dan Vaping Room',r:[30,20.5,40,27],p:2}];
-// minit dalam hari, mod, nama
-const DAY=[[525,'kerja','Waktu Kerja'],[600,'mesyuarat','Mesyuarat Marketing'],[640,'kerja','Waktu Kerja'],[780,'makan','Makan Tengah Hari'],[817,'surau','Rehat Zohor'],[855,'kerja','Waktu Kerja'],[1000,'surau','Rehat Asar'],[1036,'rehat','Rehat Dan Main Game'],[1080,'balik','Office Tutup'],[1125,'next','']];
-const MODES=[['kerja','Kerja',640],['mesyuarat','Mesyuarat',600],['makan','Makan',780],['surau','Surau',817],['rehat','Rehat',1036],['balik','Balik',1080]];
+// Jadual ikut jam sebenar Malaysia: minit dalam hari, mod, nama
+const DAY=[[0,'balik','Office Tutup'],[525,'kerja','Waktu Kerja'],[600,'mesyuarat','Mesyuarat Marketing'],[640,'kerja','Waktu Kerja'],[780,'makan','Makan Tengah Hari'],[817,'surau','Rehat Zohor'],[855,'kerja','Waktu Kerja'],[1000,'surau','Rehat Asar'],[1036,'rehat','Rehat Dan Main Game'],[1080,'malam','Shif Malam']];
+const MODES=[['auto','Ikut Masa'],['kerja','Kerja','Waktu Kerja'],['mesyuarat','Mesyuarat','Mesyuarat Marketing'],['makan','Makan','Waktu Makan'],['surau','Surau','Waktu Surau'],['rehat','Rehat','Rehat Dan Main Game'],['balik','Balik','Office Tutup']];
+// yang masih kerja lepas 6 petang
+const NIGHT=['nabil','guard','hyper','eleven','higgs','zernio','live','windsor','slides','borang'];
 // Aktiviti sama-sama: k = tempat ikut turutan (kalau penuh, guna yang seterusnya), who = siapa dipilih mula-mula
 const TEAM_M=['Buat Video','Posting TikTok','Live TikTok','Iklan','Semak Dan Lapor'],TEAM_D=['Lead Masuk','Rekod Customer','Follow Up Customer','Fail Dan Poster','Dokumen Dan Slide','Pejabat'];
 const ACTS=[
 {id:'surau',n:'Duduk Surau',k:p=>['surau'+p.g],who:()=>1,cam:[6.5,24,24]},
-{id:'vape',n:'Lepak Vape',k:()=>['smoke','smokeb'],who:p=>p.vape,item:'vape',cam:[35,23.8,19]},
-{id:'rokok',n:'Lepak Rokok',k:()=>['smoke','smokeb'],who:p=>p.smoke,item:'smoke',cam:[35,23.8,19]},
+{id:'smoke',n:'Lepak Rokok Dan Vape',k:()=>['smoke'],who:p=>p.smoke||p.vape,only:p=>p.smoke||p.vape,note:'Yang Tak Hisap Tak Disenaraikan.',cam:[35,23.8,19]},
 {id:'makan',n:'Makan Ramai-Ramai',k:()=>['makan','kopi'],who:()=>1,cam:[24,15.3,24]},
 {id:'kopi',n:'Minum Kopi',k:()=>['kopi','makan'],who:p=>p.dept==='Pengurusan'||TEAM_M.includes(p.dept),cam:[21,15,22]},
 {id:'game',n:'Main Game',k:()=>['ps','karom','pingpong','arked','tonton'],who:()=>1,cam:[34.5,15.3,20]},
 {id:'mesyuarat',n:'Mesyuarat Semua',k:p=>p.id==='alya'?['present','meet']:['meet','meetb'],who:()=>1,cam:[14.5,5,18]},
-{id:'gambar',n:'Bergambar Di Lobi',k:()=>['gambar'],who:()=>1,cam:[18,23.4,16]}];
+{id:'gambar',n:'Bergambar Di Studio',k:()=>['gambar'],who:()=>1,cam:[36.7,1.6,17.5,.4]}];
