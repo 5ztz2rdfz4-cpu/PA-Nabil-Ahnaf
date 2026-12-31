@@ -1,6 +1,6 @@
 // Carta organisasi: poster 26 Dis 2026, Claude (Alya) dari carta 10 Dis, dan tools yang bersambung pada 31 Dis 2026.
 // Nama dalam kurungan ialah nama samaran watak.
-// desk = kunci meja dalam build.js. Ayat "say" ialah contoh sahaja, bukan data sebenar.
+// desk = kunci meja dalam build.js. Ayat "say" ialah contoh, dipakai hanya bila tiada sambungan. Kerja sebenar datang dari live.js.
 const PEOPLE=[
 {id:'nabil',smoke:1,name:'Nabil Ahnaf',role:'Founder Salam Automobile',dept:'Pengurusan',g:'m',hair:'short',hc:'#17130f',skin:'#c99468',top:'#1b1c21',trim:'#e2aa45',pants:'#1b1c21',suit:1,desk:'nabil',say:['Semak Closing Hari Ni','Luluskan Content','Call Customer Jap']},
 {id:'alya',name:'Claude (Alya)',role:'Ketua Operasi AI',dept:'Pengurusan',g:'f',hair:'tudung',hc:'#d98f6a',skin:'#e0b08a',top:'#26282f',trim:'#d98f6a',pants:'#3a3c45',desk:'alya',say:['Agih Kerja Ikut Unit','Semak Hasil Team','Lapor Pada Boss Nabil']},

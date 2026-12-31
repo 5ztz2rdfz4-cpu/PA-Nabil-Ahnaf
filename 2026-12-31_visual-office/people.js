@@ -85,7 +85,7 @@ const free=k=>(SPOTS[k]||[]).filter(s=>!s.who);
 function leave(a){if(a.spot){a.spot.who=null;a.spot=null}}
 function go(a,s,dur,txt){const from=a.spot&&a.st==='do'?a.spot.ap:null;leave(a);s.who=a;a.spot=s;a.dur=dur;a.now=txt||ACT[s.kind]||'';a.last=s.kind;a.mode=mode;a.path=route(from||[a.x,a.z],s.ap);if(from)a.path.unshift(from);a.st='walk'}
 function tryGo(a,k,d0,d1,txt){const l=free(k);if(!l.length)return false;const s=pick(l);go(a,s,rnd(d0,d1),txt||(s.pose==='doa'?'Berdoa Di Surau':s.pose==='ngaji'?'Mengaji Di Surau':''));return true}
-function toDesk(a,d0=20,d1=48){const s=a.p.desk&&DESK[a.p.desk];if(!s||(s.who&&s.who!==a))return false;const t='Di Meja: '+pick(a.p.say);if(a.spot===s&&a.st==='do'){a.until=now+rnd(d0,d1);a.now=t;return true}go(a,s,rnd(d0,d1),t);return true}
+function toDesk(a,d0=20,d1=48){const s=a.p.desk&&DESK[a.p.desk];if(!s||(s.who&&s.who!==a))return false;const t='Di Meja: '+katanya(a.p);if(a.spot===s&&a.st==='do'){a.until=now+rnd(d0,d1);a.now=t;return true}go(a,s,rnd(d0,d1),t);return true}
 const MEET=['nabil','hyper','eleven','canva','higgs','zernio','live','ads','windsor'];
 function fun(a){const o=['ps','arked','karom','pingpong','karom','ps','pingpong','kopi','sofa'];if(a.p.smoke||a.p.vape)o.push('smoke','smoke');for(let i=0;i<8;i++){const k=pick(o);if(k!==a.last&&tryGo(a,k,14,26))return}tryGo(a,'lobi',10,20)||tryGo(a,'makan',10,18,'Lepak Di Ruang Makan')||(a.until=now+3)}
 // aktiviti sama-sama yang Boss pilih
@@ -100,20 +100,25 @@ function decide(a){if(group&&!a.cat&&group.who.has(a.p.id)){if(a.joined&&a.spot)
     for(const k of group.act.k(a.p)){const l=free(k).filter(s=>!s.boss||a.p.id==='nabil'||!group.who.has('nabil'));if(l.length){a.joined=1;const s=/^(gambar|meet|smoke)$/.test(k)?l[0]:pick(l);go(a,s,30,group.act.n+' Sama-Sama');return}}a.until=now+2;return}if(a.cat){for(let i=0;i<30;i++){const q=Math.floor(Math.random()*NX*54);if(reach[q]){leave(a);a.path=route([a.x,a.z],[cx(q),cz(q)]);a.st='walk';a.dur=rnd(5,14);a.now=pick(['Ronda Office','Cari Makanan','Tidur Tepi Koridor','Tengok Orang Kerja']);return}}return}
   const p=a.p,g=p.g,stay=p.id==='guard'||p.id==='pantry';
   if(a.order){const o=a.order;a.order=null;if(o==='kerja'&&toDesk(a))return;fun(a);return}
+  // kerja sebenar yang baru berlaku: siapkan di meja, kemudian lapor pada Alya
+  if(a.tugas&&a.tugas.length){const q=a.tugas.shift();if(q.meja){const s=DESK[p.desk];if(s&&(!s.who||s.who===a)){if(a.spot===s){a.until=now+q.d;a.now='Di Meja: '+q.x}else go(a,s,q.d,'Di Meja: '+q.x);return}}else{const l=(SPOTS.visit||[]).filter(s=>s.id===q.ke&&!s.who);if(l.length){go(a,l[0],q.d,'Lapor Pada Alya: '+q.x);return}}}
+  const bz=KERJA[p.id]?KERJA[p.id].busy:-1;if(bz>1&&toDesk(a,25,45))return;
   if(pulang(a)){leave(a);a.path=route([a.x,a.z],[18.75+rnd(-.5,.5),28.2]).concat([[rnd(17,20),30.5]]);a.st='walk';a.exit=1;a.now='Balik Rumah';return}
   if(mode==='mesyuarat'){if(p.id==='alya'&&tryGo(a,'present',20,30))return;if(MEET.includes(p.id)&&tryGo(a,'meet',20,30))return}
   if(mode==='makan'&&p.id!=='pantry'){if(a.last!=='makan'&&tryGo(a,'makan',16,24))return;if(tryGo(a,pick(['kopi','air']),6,12))return;if((p.smoke||p.vape)&&tryGo(a,'smoke',8,14))return;if(tryGo(a,'makan',10,16))return}
   if(mode==='surau'){if(a.last!=='surau'+g&&Math.random()<.75&&tryGo(a,'surau'+g,22,34))return;if(Math.random()<.4){fun(a);return}if(a.last!=='desk'&&toDesk(a,10,18))return;if(tryGo(a,'kopi',8,14))return}
   if(mode==='rehat'&&!stay){if(p.id==='nabil'&&Math.random()<.5&&tryGo(a,'bossofa',12,20))return;fun(a);return}
-  if(a.last!=='desk'&&toDesk(a,stay?40:20,stay?70:48))return;
+  // ada kerja hari ini: lebih lama di meja. Tiada kerja: lebih banyak lepak
+  if(bz===1&&a.last==='desk'&&Math.random()<.55&&toDesk(a,25,50))return;if(!bz&&a.last==='desk'&&Math.random()<.5){fun(a);return}
+  if(a.last!=='desk'&&toDesk(a,stay?40:bz?20:9,stay?70:bz?48:18))return;
   const r=Math.random();if(r<.24&&tryGo(a,'kopi',9,16))return;if(r<.32&&tryGo(a,'air',4,7))return;if(r<.42&&tryGo(a,'tandas'+g,4,7))return;
   if(r<.62){if((p.smoke||p.vape)&&tryGo(a,'smoke',12,20))return}
   if(r<.65&&tryGo(a,'print',5,9))return;if(r<.7&&tryGo(a,'board',10,16))return;if(r<.74&&!stay){const l=free('gambar').slice(0,5);if(l.length){go(a,l[0],rnd(9,14));return}}if(p.id==='nabil'&&r<.8&&tryGo(a,'kereta',8,14))return;
   if(r<.9){const l=free('visit').filter(s=>s.id!==p.id&&DESK[s.id].who&&DESK[s.id].who.st==='do');if(l.length){const s=pick(l);go(a,s,rnd(8,14),'Bincang Dengan '+DESK[s.id].who.p.name);return}}
   if(r<.97){fun(a);return}toDesk(a)||(a.until=now+4)}
-const pulang=a=>!a.cat&&a.p.id!=='guard'&&(mode==='balik'||(mode==='malam'&&!NIGHT.includes(a.p.id)));
+const pulang=a=>!a.cat&&a.p.id!=='guard'&&!(KERJA[a.p.id]&&KERJA[a.p.id].busy>1)&&!(a.tugas&&a.tugas.length)&&(mode==='balik'||(mode==='malam'&&!NIGHT.includes(a.p.id)));
 function setMode(m){if(m===mode)return;mode=m;agents.forEach(a=>{if(a.cat||(group&&group.who.has(a.p.id)))return;if(a.st==='gone'){a.until=pulang(a)?1e9:now+rnd(0,9)}else if(a.st==='do')a.until=Math.min(a.until,now+rnd(.2,4.5))})}
-function place(id,s,d){const a=agents.find(q=>q.p.id===id);if(!s)return;s.who=a;a.spot=s;a.x=s.x;a.z=s.z;a.ry=s.rot;a.st='do';a.last=s.kind;a.until=d;a.mode='kerja';a.now=s.kind==='desk'?'Di Meja: '+a.p.say[0]:ACT[s.kind]}
+function place(id,s,d){const a=agents.find(q=>q.p.id===id);if(!s)return;s.who=a;a.spot=s;a.x=s.x;a.z=s.z;a.ry=s.rot;a.st='do';a.last=s.kind;a.until=d;a.mode='kerja';a.now=s.kind==='desk'?'Di Meja: '+katanya(a.p):ACT[s.kind]}
 PEOPLE.forEach(p=>p.desk&&place(p.id,DESK[p.desk],rnd(5,34)));
 [['windsor','smoke'],['slides','smoke'],['borang','smoke'],['cal','smoke'],['gmail','kopi'],['poster','kopi'],['canva','karom'],['higgs','karom']].forEach(([i,k])=>{const a=agents.find(q=>q.p.id===i);leave(a);place(i,SPOTS[k].find(s=>!s.who),rnd(7,20))});
 
