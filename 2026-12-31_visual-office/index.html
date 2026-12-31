@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Office Salam Automobile</title>
-<meta name="claude:search" content="Visual office Salam Automobile: pejabat 3D kecil gaya rumah anak patung, dengan watak AI yang bekerja ikut carta organisasi, berjalan, makan, mengaji di surau, mesyuarat dan main game. Tekan watak untuk tengok tugas mereka, tekan butang waktu untuk tukar aktiviti. Warna hitam dan emas. Virtual office, AI agents office, simulation.">
+<meta name="claude:search" content="Visual office Salam Automobile: pejabat 3D kecil gaya rumah anak patung, dengan watak AI yang bekerja ikut carta organisasi, berjalan, makan, mengaji di surau, mesyuarat dan main game. Tekan watak untuk tengok tugas mereka, tekan butang waktu untuk tukar masa, dan pilih siapa ikut untuk aktiviti sama-sama. Warna hitam dan emas. Virtual office, AI agents office, simulation.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@500;600;700&display=swap">
 <style>
@@ -36,7 +36,7 @@ footer{position:fixed;left:0;right:0;bottom:0;padding:26px 0 calc(12px + var(--b
 #modes::-webkit-scrollbar{display:none}
 #modes button{flex:none;height:46px;padding:0 16px;border-radius:12px;background:var(--pane);border:1px solid var(--line);font-weight:600}
 #modes button.on{background:var(--gold);border-color:var(--gold);color:#16181c}
-#modes #teamBtn{background:var(--ink);border-color:var(--ink);color:#16181c}
+#modes #teamBtn,#modes #actBtn{background:var(--ink);border-color:var(--ink);color:#16181c}
 .sheet{position:fixed;z-index:5;background:var(--pane);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #000a}
 .sheet[hidden]{display:none!important}
 #card{left:calc(12px + var(--l));bottom:calc(74px + var(--b));width:min(370px,calc(100% - 24px));padding:15px 16px}
@@ -47,8 +47,8 @@ footer{position:fixed;left:0;right:0;bottom:0;padding:26px 0 calc(12px + var(--b
 #card .row button{flex:1;height:44px;border-radius:11px;border:1px solid var(--gold);font-weight:600;font-size:14px}
 .x{position:absolute;right:8px;top:8px;width:44px;height:44px;display:grid;place-items:center}
 .x::before{content:"";width:17px;height:17px;background:linear-gradient(45deg,#0000 45%,var(--ink) 45% 55%,#0000 55%),linear-gradient(-45deg,#0000 45%,var(--ink) 45% 55%,#0000 55%)}
-#team{right:calc(12px + var(--r));bottom:calc(12px + var(--b));top:calc(84px + var(--t));width:min(410px,calc(100% - 24px));display:flex;flex-direction:column}
-#team h2{margin:0;padding:18px 56px 10px 18px;font:400 17px/1.3 Michroma,Montserrat,sans-serif}
+#team,#act{right:calc(12px + var(--r));bottom:calc(12px + var(--b));top:calc(84px + var(--t));width:min(410px,calc(100% - 24px));display:flex;flex-direction:column}
+#team h2,#act h2{margin:0;padding:18px 56px 10px 18px;font:400 17px/1.3 Michroma,Montserrat,sans-serif}
 #list{overflow-y:auto;padding:0 18px 18px;overscroll-behavior:contain}
 #list h3{margin:18px 0 2px;font-size:16px;color:var(--gold)}
 #list h4{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--dim)}
@@ -57,6 +57,22 @@ footer{position:fixed;left:0;right:0;bottom:0;padding:26px 0 calc(12px + var(--b
 #list b{flex:1;font-weight:700}
 #list span{color:var(--dim);font-size:13px;text-align:right}
 #list p{color:var(--dim);font-size:14px;margin:14px 0 0}
+#act h3{margin:14px 0 8px;font-size:16px;color:var(--gold)}
+#act .in{overflow-y:auto;padding:0 18px 12px;flex:1;overscroll-behavior:contain}
+#acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#acts button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:#26282f;font-weight:700;padding:6px 10px}
+#pre,#whoList{display:flex;flex-wrap:wrap;gap:8px}
+#pre{margin-bottom:12px}#pre button{min-height:44px;padding:0 13px;border-radius:11px;border:1px solid var(--gold);font-weight:600;font-size:14px}
+#whoList button{min-height:44px;padding:0 13px;border-radius:22px;border:1px solid var(--line);font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;color:var(--dim)}
+#whoList i{width:10px;height:10px;border-radius:50%}
+#acts .on{background:var(--gold);border-color:var(--gold);color:#16181c}
+#whoList .on{background:var(--ink);border-color:var(--ink);color:#16181c}
+#act .go{padding:10px 18px 16px;border-top:1px solid var(--line)}
+#go{width:100%;height:52px;border-radius:13px;background:var(--gold);color:#16181c;font-weight:700;font-size:17px}#go:disabled{background:#3a3834;color:var(--dim)}
+#together{position:fixed;z-index:4;left:calc(12px + var(--l));top:calc(92px + var(--t));max-width:calc(100% - 82px);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 14px;border-radius:14px;background:var(--ink);color:#16181c;box-shadow:0 8px 24px #0008}
+#together[hidden]{display:none}#together b{display:block;line-height:1.25}#together span{font-size:13px;font-weight:600;color:#5b513d}
+#stop{flex:none;height:44px;padding:0 15px;border-radius:10px;background:#16181c;color:var(--ink);font-weight:700}
+@media(max-height:480px){#together{top:calc(50px + var(--t))}}
 #load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#16181c;transition:opacity .5s;z-index:9;text-align:center;padding:24px}
 #load img{width:210px}
 @media(max-width:480px){header h1{font-size:13px}header img{height:48px}}
@@ -75,9 +91,11 @@ footer{position:fixed;left:0;right:0;bottom:0;padding:26px 0 calc(12px + var(--b
 <button id="rot" aria-label="Pusing Pandangan"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button>
 <button id="home" aria-label="Tengok Seluruh Office"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
-<footer><div id="modes"><button id="teamBtn">Pasukan</button></div></footer>
+<footer><div id="modes"><button id="actBtn">Aktiviti</button><button id="teamBtn">Pasukan</button></div></footer>
 <section id="card" class="sheet" hidden><button class="x" data-x="card" aria-label="Tutup"></button><h2></h2><div class="d"></div><p></p><div class="row"><button id="doWork">Suruh Kerja</button><button id="doRest">Suruh Rehat</button></div></section>
 <section id="team" class="sheet" hidden><button class="x" data-x="team" aria-label="Tutup"></button><h2>Carta Organisasi</h2><div id="list"></div></section>
+<section id="act" class="sheet" hidden><button class="x" data-x="act" aria-label="Tutup"></button><h2>Aktiviti Sama-Sama</h2><div class="in"><h3>Nak Buat Apa?</h3><div id="acts"></div><h3>Siapa Ikut?</h3><div id="pre"></div><div id="whoList"></div></div><div class="go"><button id="go">Jom</button></div></section>
+<div id="together" hidden><div><b></b><span></span></div><button id="stop">Tamat</button></div>
 <div id="load"><img src="logo.svg" alt=""><div id="msg">Buka Pintu Office</div></div>
 <script src="three.min.js"></script>
 <script src="data.js"></script>

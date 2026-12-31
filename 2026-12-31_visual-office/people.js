@@ -58,27 +58,33 @@ function leave(a){if(a.spot){a.spot.who=null;a.spot=null}}
 function go(a,s,dur,txt){const from=a.spot&&a.st==='do'?a.spot.ap:null;leave(a);s.who=a;a.spot=s;a.dur=dur;a.now=txt||ACT[s.kind]||'';a.last=s.kind;a.mode=mode;a.path=route(from||[a.x,a.z],s.ap);if(from)a.path.unshift(from);a.st='walk'}
 function tryGo(a,k,d0,d1,txt){const l=free(k);if(!l.length)return false;const s=pick(l);go(a,s,rnd(d0,d1),txt||(s.pose==='doa'?'Berdoa Di Surau':s.pose==='ngaji'?'Mengaji Di Surau':''));return true}
 function toDesk(a,d0=20,d1=48){const s=a.p.desk&&DESK[a.p.desk];if(!s||(s.who&&s.who!==a))return false;const t='Di Meja: '+pick(a.p.say);if(a.spot===s&&a.st==='do'){a.until=now+rnd(d0,d1);a.now=t;return true}go(a,s,rnd(d0,d1),t);return true}
-const MEET=['nabil','hyper','eleven','canva','zernio','live','ads','windsor'];
+const MEET=['nabil','hyper','eleven','canva','higgs','zernio','live','ads','windsor'];
 function fun(a){const o=['ps','arked','karom','pingpong','karom','ps','pingpong','kopi','sofa'];if(a.p.smoke||a.p.vape)o.push('smoke','smoke');for(let i=0;i<8;i++){const k=pick(o);if(k!==a.last&&tryGo(a,k,14,26))return}tryGo(a,'lobi',10,20)||tryGo(a,'makan',10,18,'Lepak Di Ruang Makan')||(a.until=now+3)}
-function decide(a){if(a.cat){for(let i=0;i<30;i++){const q=Math.floor(Math.random()*NX*54);if(reach[q]){leave(a);a.path=route([a.x,a.z],[cx(q),cz(q)]);a.st='walk';a.dur=rnd(5,14);a.now=pick(['Ronda Office','Cari Makanan','Tidur Tepi Koridor','Tengok Orang Kerja']);return}}return}
-  const p=a.p,g=p.g,res=p.dept==='Bangku Simpanan',stay=p.id==='guard'||p.id==='pantry';
+// aktiviti sama-sama yang Boss pilih
+let group=null;
+function interrupt(a,t=0){if(a.st==='gone'){a.until=now+t;return}if(a.st==='do'){a.until=now+t;return}a.path=[];leave(a);a.exit=0;a.st='do';if(grid[ci(a.x,a.z)]){const n=near(a.x,a.z);a.x=cx(n.i);a.z=cz(n.i)}a.until=now+t}
+function startGroup(act,ids){endGroup(true);group={act,who:new Set(ids)};agents.forEach(a=>{if(group.who.has(a.p.id)){a.order=null;a.joined=0;interrupt(a,a.p.id==='nabil'?0:rnd(.1,1.6))}else if(a.spot&&a.st!=='gone'&&PEOPLE.some(p=>ids.includes(p.id)&&act.k(p).includes(a.spot.kind)))interrupt(a,0)})}
+function endGroup(q){if(!group)return;const w=group.who;group=null;agents.forEach(a=>{if(w.has(a.p.id)&&!q)interrupt(a,rnd(0,3))})}
+const arrived=()=>group?agents.filter(a=>group.who.has(a.p.id)&&a.joined&&a.st==='do').length:0;
+function decide(a){if(group&&!a.cat&&group.who.has(a.p.id)){if(a.joined&&a.spot){a.until=now+30;return}
+    for(const k of group.act.k(a.p)){const l=free(k);if(l.length){a.joined=1;const s=/^(gambar|meet|smoke)$/.test(k)?l[0]:pick(l);go(a,s,30,group.act.n+' Sama-Sama');return}}a.until=now+2;return}if(a.cat){for(let i=0;i<30;i++){const q=Math.floor(Math.random()*NX*54);if(reach[q]){leave(a);a.path=route([a.x,a.z],[cx(q),cz(q)]);a.st='walk';a.dur=rnd(5,14);a.now=pick(['Ronda Office','Cari Makanan','Tidur Tepi Koridor','Tengok Orang Kerja']);return}}return}
+  const p=a.p,g=p.g,stay=p.id==='guard'||p.id==='pantry';
   if(a.order){const o=a.order;a.order=null;if(o==='kerja'&&toDesk(a))return;fun(a);return}
   if(mode==='balik'){leave(a);a.path=route([a.x,a.z],[18.75+rnd(-.5,.5),28.2]).concat([[rnd(17,20),30.5]]);a.st='walk';a.exit=1;a.now='Balik Rumah';return}
   if(mode==='mesyuarat'){if(p.id==='alya'&&tryGo(a,'present',20,30))return;if(MEET.includes(p.id)&&tryGo(a,'meet',20,30))return}
   if(mode==='makan'&&p.id!=='pantry'){if(a.last!=='makan'&&tryGo(a,'makan',16,24))return;if(tryGo(a,pick(['kopi','air']),6,12))return;if((p.smoke||p.vape)&&tryGo(a,'smoke',8,14))return;if(tryGo(a,'makan',10,16))return}
-  if(mode==='surau'){if(a.last!=='surau'+g&&Math.random()<.75&&tryGo(a,'surau'+g,22,34))return;if(res||Math.random()<.4){fun(a);return}if(a.last!=='desk'&&toDesk(a,10,18))return;if(tryGo(a,'kopi',8,14))return}
+  if(mode==='surau'){if(a.last!=='surau'+g&&Math.random()<.75&&tryGo(a,'surau'+g,22,34))return;if(Math.random()<.4){fun(a);return}if(a.last!=='desk'&&toDesk(a,10,18))return;if(tryGo(a,'kopi',8,14))return}
   if(mode==='rehat'&&!stay){if(p.id==='nabil'&&Math.random()<.5&&tryGo(a,'bossofa',12,20))return;fun(a);return}
-  if(res){fun(a);return}
   if(a.last!=='desk'&&toDesk(a,stay?40:20,stay?70:48))return;
   const r=Math.random();if(r<.24&&tryGo(a,'kopi',9,16))return;if(r<.32&&tryGo(a,'air',4,7))return;if(r<.42&&tryGo(a,'tandas'+g,4,7))return;
   if(r<.62){if((p.smoke||p.vape)&&tryGo(a,'smoke',12,20))return}
   if(r<.65&&tryGo(a,'print',5,9))return;if(r<.7&&tryGo(a,'board',10,16))return;if(p.id==='nabil'&&r<.8&&tryGo(a,'kereta',8,14))return;
   if(r<.9){const l=free('visit').filter(s=>s.id!==p.id&&DESK[s.id].who&&DESK[s.id].who.st==='do');if(l.length){const s=pick(l);go(a,s,rnd(8,14),'Bincang Dengan '+DESK[s.id].who.p.name);return}}
-  if(r<.95&&tryGo(a,'arked',8,14))return;toDesk(a)||(a.until=now+4)}
-function setMode(m){if(m===mode)return;mode=m;agents.forEach(a=>{if(a.cat)return;if(a.st==='gone'){a.until=m==='balik'?1e9:now+rnd(0,9)}else if(a.st==='do')a.until=Math.min(a.until,now+rnd(.2,4.5))})}
+  if(r<.97){fun(a);return}toDesk(a)||(a.until=now+4)}
+function setMode(m){if(m===mode)return;mode=m;agents.forEach(a=>{if(a.cat||(group&&group.who.has(a.p.id)))return;if(a.st==='gone'){a.until=m==='balik'?1e9:now+rnd(0,9)}else if(a.st==='do')a.until=Math.min(a.until,now+rnd(.2,4.5))})}
 function place(id,s,d){const a=agents.find(q=>q.p.id===id);if(!s)return;s.who=a;a.spot=s;a.x=s.x;a.z=s.z;a.ry=s.rot;a.st='do';a.last=s.kind;a.until=d;a.mode='kerja';a.now=s.kind==='desk'?'Di Meja: '+a.p.say[0]:ACT[s.kind]}
 PEOPLE.forEach(p=>p.desk&&place(p.id,DESK[p.desk],rnd(5,34)));
-[['mira','ps'],['arif','ps'],['borang','smoke'],['zernio','smoke'],['gmail','kopi'],['poster','kopi']].forEach(([i,k])=>{const a=agents.find(q=>q.p.id===i);leave(a);place(i,SPOTS[k].find(s=>!s.who),rnd(7,20))});
+[['windsor','smoke'],['slides','smoke'],['borang','smoke'],['cal','smoke'],['gmail','kopi'],['poster','kopi'],['canva','karom'],['higgs','karom']].forEach(([i,k])=>{const a=agents.find(q=>q.p.id===i);leave(a);place(i,SPOTS[k].find(s=>!s.who),rnd(7,20))});
 
 // ---- gerak badan
 const Z0={y:.55,lean:0,hx:0,hy:0,al:0,alz:.08,ar:0,arz:-.08,tl:0,tr:0,kl:0,kr:0,tz:0,kz:0};
@@ -94,10 +100,12 @@ function pose(a,t,dt){const o={...Z0},s=Math.sin,ph=a.ph+t;let prop=null;const k
   case'talk':o.al=-.75+s(ph*2.3)*.35;o.ar=-1+s(ph*1.9+1)*.45;o.alz=.1;o.arz=-.1;o.hy=s(ph*.9)*.2;o.hx=s(ph*2.6)*.05;break;
   case'coffee':sip(5);prop='cup';break;case'coffeesit':sit(a.spot.h);o.kl=o.kr=1.3;sip(6);prop='cup';break;
   case'eat':{sit();const u=(ph%2.6)/2.6;o.ar=u<.4?-1.95:-1.05;o.arz=u<.4?.4:.1;o.al=-1;o.alz=-.15;o.hx=u<.4?0:.2;break}
-  case'smoke':{const vp=!!a.p.vape;sit();o.lean=-.08;const u=sip(5.5);prop=vp?'pod':'stick';o.al=-.8;o.hy=s(ph*.4)*.25;o.hx=u>.36&&u<.6?-.18:0;if(u>.4&&u<(vp?.62:.55)&&(a.pf=(a.pf||0)+dt)>(vp?.07:.13)){a.pf=0;puff(a,vp?'vape':'smoke')}break}
+  case'smoke':{const vp=group&&group.act.item&&group.who.has(a.p.id)?group.act.item==='vape':!!a.p.vape;if(!a.spot.std){sit();o.lean=-.08}const u=sip(5.5);prop=vp?'pod':'stick';o.al=-.8;o.hy=s(ph*.4)*.25;o.hx=u>.36&&u<.6?-.18:0;if(u>.4&&u<(vp?.62:.55)&&(a.pf=(a.pf||0)+dt)>(vp?.07:.13)){a.pf=0;puff(a,vp?'vape':'smoke')}break}
   case'game':sit(a.spot.h||.5);o.lean=.12+s(ph*1.3)*.07;o.al=o.ar=-1;o.alz=-.3;o.arz=.3;o.hy=s(ph*1.1)*.08;o.y+=Math.max(0,s(ph*.8)-.93)*1.2;prop='pad';break;
   case'arcade':o.al=-1.35+s(ph*9)*.12;o.ar=-1.35+s(ph*14)*.1;o.lean=.1;o.y+=Math.abs(s(ph*3))*.015;break;
   case'karom':{sit(a.spot.h);o.lean=.3;const u=ph%4;o.ar=u<.25?-1.75:-1.25;o.arz=.15;o.al=-.6;o.hx=.15;break}
+  case'gambar':{const v=(Math.round(a.x*7)+Math.round(a.z*3))%3;if(v===0){o.ar=-2.75+s(ph*6)*.12;o.arz=-.35}else if(v===1){o.ar=-2.2;o.arz=.1;o.al=-.2}else{o.al=o.ar=-2.8;o.alz=.45+s(ph*5)*.08;o.arz=-.45-s(ph*5)*.08}o.hx=-.16;o.y+=Math.max(0,s(ph*2.4)-.8)*.18;break}
+  case'sorak':o.al=-1.3+s(ph*5)*.9;o.ar=-1.3+s(ph*5+.6)*.9;o.alz=.2;o.arz=-.2;o.y+=Math.abs(s(ph*4))*.05;o.hy=s(ph*.8)*.25;break;
   case'pong':{const w=pong.on?s(pong.u*PI*2+(a.spot.rot>0?0:PI)):0;o.ar=-1.35+w*.5;o.arz=-.35-w*.4;o.al=-.7;o.lean=.12;o.tl=.12;o.tr=-.12;o.y=.53+Math.abs(s(ph*6))*.03;prop='bat';break}
   case'wash':o.al=o.ar=-1.15+s(ph*8)*.06;o.alz=-.25;o.arz=.25;o.lean=.2;o.hx=.25;break;
   case'doa':case'ngaji':{const d=kind==='doa';o.y=.17+(a.spot.h||0);o.tl=o.tr=-1.42;o.tz=.95;o.kz=2.15;if(d){o.al=o.ar=-1.75;o.alz=-.3;o.arz=.3;o.hx=.22+s(ph*.5)*.03}else{o.lean=.12+s(ph*1.1)*.05;o.al=o.ar=-1;o.alz=-.12;o.arz=.12;o.hx=.3;if(ph%9<1.2)o.ar=-1.25}break}
