@@ -176,7 +176,7 @@ spot('kereta',20.1,24.6,H,'stand');spot('kereta',21.4,22.5,.5,'talk');
 [[32.6,23.9,'#8a5a3c'],[37.4,23.9,'#5f5384']].forEach(([x,z,c])=>{B.cyl('#4a301f',x,.36,z,.62,.07,.62,{},24);B.cyl(DARK,x,0,z,.07,.36);B.cyl(DARK,x,0,z,.32,.04);B.cyl('#8a8f9c',x+.12,.43,z,.12,.05,.14);B.cyl('#f6efe0',x-.2,.43,z+.2,.055,.11);blk(x-.5,z-.5,x+.5,z+.5);
   [[0,-1.3,0],[0,1.3,PI],[-1.35,0,H],[1.35,0,-H]].forEach(q=>sofa(x+q[0],z+q[1],q[2],1.05,c,'smoke',1))});
 SPOTS.smoke.forEach(s=>s.pose='smoke');
-sofa(35,25.6,PI,2,'#4a4d57','smoke',2);SPOTS.smoke.forEach(s=>s.pose='smoke');
+sofa(35,25.6,PI,2.7,'#4a4d57','smoke',3);SPOTS.smoke.forEach(s=>s.pose='smoke');
 for(let i=0;i<6;i++){spot('meetb',11.95,2.2+i*1.05,H,'stand');spot('meetb',17.25,2.6+i*1.05,-H,'stand')}
 [[33.6,13.2,-2.2],[34.1,14.6,1.2],[34.9,14.5,.6],[36.6,14.5,0],[38.2,14.5,-.5],[36,17.5,PI],[37.3,17.5,PI],[33.4,16.4,-1.9],[33.2,18,-1.5],[29.9,16,.7],[34.6,17.6,2]].forEach(q=>spot('tonton',q[0],q[1],q[2],'sorak'));
 for(const q of[33.3,36.7])B.box(CAP,q,2.04,23.75,.08,.06,6.5,0);G.box('#cfe6ee',35,2.05,23.75,9.9,.03,6.4,0);

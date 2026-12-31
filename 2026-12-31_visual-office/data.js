@@ -2,7 +2,7 @@
 // Nama dalam kurungan ialah nama samaran watak.
 // desk = kunci meja dalam build.js. Ayat "say" ialah contoh sahaja, bukan data sebenar.
 const PEOPLE=[
-{id:'nabil',name:'Nabil Ahnaf',role:'Founder Salam Automobile',dept:'Pengurusan',g:'m',hair:'short',hc:'#17130f',skin:'#c99468',top:'#1b1c21',trim:'#e2aa45',pants:'#1b1c21',suit:1,desk:'nabil',say:['Semak Closing Hari Ni','Luluskan Content','Call Customer Jap']},
+{id:'nabil',smoke:1,name:'Nabil Ahnaf',role:'Founder Salam Automobile',dept:'Pengurusan',g:'m',hair:'short',hc:'#17130f',skin:'#c99468',top:'#1b1c21',trim:'#e2aa45',pants:'#1b1c21',suit:1,desk:'nabil',say:['Semak Closing Hari Ni','Luluskan Content','Call Customer Jap']},
 {id:'alya',name:'Claude (Alya)',role:'Ketua Operasi AI',dept:'Pengurusan',g:'f',hair:'tudung',hc:'#d98f6a',skin:'#e0b08a',top:'#26282f',trim:'#d98f6a',pants:'#3a3c45',desk:'alya',say:['Agih Kerja Ikut Unit','Semak Hasil Team','Lapor Pada Boss Nabil']},
 {id:'hyper',name:'HyperFrames (Haikal)',role:'Bina Dan Edit Video',dept:'Buat Video',g:'m',hair:'curly',hc:'#2a1a12',skin:'#a9744c',top:'#22242b',trim:'#4fb7d6',pants:'#4c5a74',vape:1,headset:1,desk:'hyper',say:['Render Video 9:16','Susun Timeline','Tambah Teks 3D']},
 {id:'eleven',name:'ElevenLabs (Elly)',role:'Suara Dan Voiceover',dept:'Buat Video',g:'f',hair:'long',hc:'#3a2116',skin:'#e3b48f',top:'#22242b',trim:'#f0ead8',pants:'#2c2e36',vape:1,headset:1,desk:'eleven',say:['Rakam Voiceover','Satu, Dua, Tiga, Test','Tukar Nada Suara']},
